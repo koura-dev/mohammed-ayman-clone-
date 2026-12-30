@@ -1280,18 +1280,18 @@ bdi{unicode-bidi:isolate}
     display:block;
     background:linear-gradient(180deg,
       rgba(0,16,40,.88) 0%, rgba(0,16,40,.60) 15%, rgba(0,16,40,.16) 33%, transparent 45%,
-      rgba(0,16,40,.14) 54%, rgba(0,16,40,.66) 71%, rgba(0,16,40,.80) 86%, rgba(0,16,40,.86) 100%);
+      rgba(0,16,40,.12) 52%, rgba(0,16,40,.58) 63%, rgba(0,16,40,.80) 72%,
+      rgba(0,16,40,.88) 82%, rgba(0,16,40,.92) 100%);
   }
-  .hero-inner{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;padding-block:14px 16px}
+  .hero-inner{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;padding-block:14px 20px}
   .hero-inner > .hero-split{order:1;flex:1;display:flex;flex-direction:column;align-items:stretch}
-  .hero-inner > .offline-banner{order:2;margin-top:8px}
+  .hero-inner > .offline-banner{order:2;margin-top:30px}
   .hero-split > .stagger{flex:1;display:flex;flex-direction:column;width:100%;max-width:none}
   .hero-titlebar{display:block;position:static;padding:0;margin-bottom:auto}
   .hero-titlebar h1{font-size:clamp(1.5rem,6.4vw,1.9rem);margin-bottom:0}
   .hero-titlebar .hero-pill{margin-bottom:6px}
   .hero .lead{font-size:.95rem;line-height:1.65;margin-bottom:12px;
-    background:rgba(2,20,44,.60);border:1px solid rgba(255,255,255,.10);border-radius:14px;
-    padding:10px 14px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+    text-shadow:0 1px 16px rgba(0,10,26,.95),0 1px 3px rgba(0,10,26,.85)}
   .hero .lead .lead-full{display:none}
   .hero .lead .lead-short{display:inline}
   .hero-ctas{flex-direction:column;align-items:stretch;gap:8px}
