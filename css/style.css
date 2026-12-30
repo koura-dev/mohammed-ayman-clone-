@@ -1164,3 +1164,7 @@ bdi{unicode-bidi:isolate}
   .hero-inner{padding-block:var(--s-5) var(--s-6)}
   .hero{min-height:0}
 }
+
+/* two factual hero stats instead of three */
+.stats{grid-template-columns:repeat(2,1fr)}
+@media (min-width:1024px){.stats{grid-template-columns:repeat(2,minmax(0,180px))}}
