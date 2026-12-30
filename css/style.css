@@ -1178,18 +1178,44 @@ bdi{unicode-bidi:isolate}
 .hero-media-portrait img{
   width:100%;height:auto;max-width:none;object-fit:contain;
   filter:none;
-  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 24%),
-                     linear-gradient(90deg,transparent 0,#000 11%,#000 89%,transparent 100%);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 17%),
+                     linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%);
   -webkit-mask-composite:source-in;
-  mask-image:linear-gradient(180deg,transparent 0,#000 24%),
-             linear-gradient(90deg,transparent 0,#000 11%,#000 89%,transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0,#000 17%),
+             linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%);
   mask-composite:intersect;
 }
 @media (max-width:599px){
   /* the emblem runs off the bottom edge of the hero */
   .hero-inner{padding-block:var(--s-5) 0}
-  .hero-media-portrait{margin-top:var(--s-5)}
-  .hero-media-portrait img{width:108%;margin-inline:-4%}
+  .hero-media-portrait{margin-top:var(--s-4)}
+  .hero-media-portrait img{width:128%;margin-inline:-14%}
+}
+@media (min-width:600px) and (max-width:1023px){
+  .hero-media-portrait img{width:118%;margin-inline:-9%}
+}
+@media (min-width:1024px){
+  .hero-media-portrait img{width:116%;margin-inline:-8%}
 }
 /* blend the emblem into the footage instead of laying a flat navy patch on it */
 .hero-media-portrait img{mix-blend-mode:screen}
+
+/* ---- company credit in the footer ---- */
+.copyright.brand-credit{
+  display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+  line-height:1.6;
+}
+.brand-credit .brand-mark{height:18px;width:auto;display:block;opacity:.95;flex:0 0 auto}
+.brand-credit span{color:var(--on-night-muted)}
+.brand-credit b{color:#fff;font-weight:800;letter-spacing:.03em;font-family:var(--font-display)}
+.brand-domain{
+  color:#8FD7E4;text-decoration:none;
+  border-bottom:1px solid rgba(143,215,228,.4);padding-bottom:1px;
+  font-weight:700;
+}
+.brand-domain:hover,.brand-domain:focus-visible{color:#fff;border-bottom-color:#fff}
+.brand-credit .brand-mark{height:20px}
+@media (max-width:599px){
+  .copyright.brand-credit{gap:8px;font-size:.78rem;padding-bottom:40px}
+  .brand-credit .brand-mark{height:18px}
+}

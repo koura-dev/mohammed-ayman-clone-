@@ -34,6 +34,16 @@
   }
   window.showToast = showToast;
 
+  /* ---------------- company credit ---------------- */
+  function applyBrand() {
+    var b = window.MP_BRAND || {};
+    if (!b.domain) return;
+    $$('[data-brand-link]').forEach(function (a) {
+      a.textContent = b.domain;
+      a.href = 'https://' + b.domain;
+    });
+  }
+
   /* ---------------- brand mark ---------------- */
   function upgradeLogos() {
     $$('.logo-ph').forEach(function (el) {
@@ -406,6 +416,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    applyBrand();
     upgradeLogos();
     upgradePlaceholders();
     initHeader();
