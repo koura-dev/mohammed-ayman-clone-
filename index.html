@@ -7,7 +7,12 @@
 <meta name="description" content="منصة الدكتور محمود محمد ضيف لتدريس العلوم المتكاملة والأحياء والجيولوجيا للثانوية العامة بطريقة مبسطة ومنظمة.">
 <meta name="theme-color" content="#081C29">
 <link rel="icon" type="image/png" href="logo.png">
-<link rel="preload" as="image" href="assets/hero-biology.jpg" fetchpriority="high">
+<link rel="preload" as="image" fetchpriority="high" media="(min-width:768px)"
+        imagesrcset="assets/hero-banner-900.webp 900w, assets/hero-banner-1400.webp 1400w, assets/hero-banner.webp 2048w"
+        imagesizes="100vw" href="assets/hero-banner-1400.webp" type="image/webp">
+<link rel="preload" as="image" fetchpriority="high" media="(max-width:767px)"
+        imagesrcset="assets/hero-banner-portrait-600.webp 600w, assets/hero-banner-portrait.webp 941w"
+        imagesizes="100vw" href="assets/hero-banner-portrait.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Tajawal:wght@700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&amp;family=Tajawal:wght@700;800&amp;display=swap" rel="stylesheet"></noscript>
@@ -34,16 +39,25 @@
 </div>
 
 <section id="main" class="hero">
-  <video class="hero-bg-video" autoplay muted loop playsinline data-ambient
-         poster="assets/hero-biology.jpg" aria-hidden="true" tabindex="-1">
-    <source src="assets/hero-dna.mp4" type="video/mp4">
-  </video>
-  <div class="hero-video-overlay" aria-hidden="true"></div>
+  <div class="hero-banner">
+    <picture>
+      <source media="(max-width:767px)" type="image/webp" sizes="100vw"
+              srcset="assets/hero-banner-portrait-600.webp 600w, assets/hero-banner-portrait.webp 941w">
+      <source media="(max-width:767px)" sizes="100vw"
+              srcset="assets/hero-banner-portrait.jpg 600w">
+      <source type="image/webp" sizes="100vw"
+              srcset="assets/hero-banner-900.webp 900w, assets/hero-banner-1400.webp 1400w, assets/hero-banner.webp 2048w">
+      <img src="assets/hero-banner.jpg" alt="الدكتور محمود محمد ضيف مع مجسمات الأحياء والجيولوجيا" width="2048" height="768" fetchpriority="high" decoding="async">
+    </picture>
+  </div>
+  <div class="hero-scrim" aria-hidden="true"></div>
   <div class="container hero-inner">
     <div class="hero-split">
       <div class="stagger">
-        <div class="hero-pill"><span class="dot-live" aria-hidden="true"></span><span>علوم متكاملة • أحياء • جيولوجيا</span></div>
-        <h1>الدكتور محمود محمد ضيف</h1>
+        <div class="hero-titlebar">
+          <div class="hero-pill"><span class="dot-live" aria-hidden="true"></span><span>علوم متكاملة • أحياء • جيولوجيا</span></div>
+          <h1>الدكتور محمود محمد ضيف</h1>
+        </div>
         <p class="lead">معًا نحو مستقبل علمي أفضل — شرح مبسط ومنظم لمنهج العلوم المتكاملة والأحياء والجيولوجيا للثانوية العامة، مع بنوك أسئلة وامتحانات تفاعلية ومتابعة مستمرة.</p>
         <div class="hero-ctas">
           <a class="btn btn-gold btn-lg" href="register.html">إنشاء حساب جديد</a>
@@ -53,9 +67,6 @@
           <div class="stat"><b>٣</b><span>صفوف دراسية</span></div>
           <div class="stat"><b>٣</b><span>مواد علمية</span></div>
         </div>
-      </div>
-      <div class="hero-media hero-media-portrait">
-        <img src="assets/pv-hero-cut.webp" srcset="assets/pv-hero-cut-sm.webp 540w, assets/pv-hero-cut.webp 1060w" sizes="(max-width:1023px) 100vw, 700px" alt="الدكتور محمود محمد ضيف" width="1060" height="1000" fetchpriority="high" decoding="async">
       </div>
     </div>
   </div>

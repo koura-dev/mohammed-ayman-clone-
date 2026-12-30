@@ -1235,3 +1235,60 @@ bdi{unicode-bidi:isolate}
 @media (max-width:1023px){
   .hero-media-portrait img{max-width:none}
 }
+
+/* ---- hero: the supplied banner artwork is the hero ---- */
+.hero{background:#001c44;overflow:hidden}
+.hero-banner{position:absolute;inset:0;z-index:0}
+.hero-banner picture,.hero-banner img{display:block;width:100%;height:100%}
+.hero-banner img{object-fit:cover;object-position:center}
+.hero-scrim{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(270deg,
+    rgba(0,18,44,.95) 0%, rgba(0,18,44,.88) 22%, rgba(0,18,44,.62) 40%,
+    rgba(0,18,44,.18) 56%, transparent 68%);
+}
+@media (min-width:1024px){
+  /* the banner keeps its 8:3 shape and sits on the bottom edge; the hero grows
+     upward from it so the copy always has room and nothing is cropped */
+  .hero{min-height:clamp(470px,42vw,640px);display:flex;flex-direction:column;justify-content:flex-end}
+  .hero-banner{inset:auto 0 0 0}
+  .hero-banner img{height:auto;object-fit:fill;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 7%);
+    mask-image:linear-gradient(180deg,transparent 0,#000 7%);}
+  .hero-inner{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding-block:var(--s-4)}
+  .hero-split{display:block;width:100%}
+  .hero-split > .stagger{max-width:540px;margin-inline-end:auto}
+}
+.hero-titlebar{display:contents}
+@media (max-width:767px){
+  /* phones: the portrait banner runs edge to edge, whole; the title sits on its
+     dark top band and the rest of the copy follows under the artwork */
+  .hero{position:relative}
+  .hero-banner{position:relative;height:auto;overflow:visible;
+    -webkit-mask-image:none;mask-image:none;}
+  .hero-banner img{width:100%;height:auto;object-fit:fill}
+  .hero-scrim{
+    display:block;
+    background:linear-gradient(180deg,
+      rgba(0,16,40,.9) 0, rgba(0,16,40,.72) 74px, rgba(0,16,40,.3) 150px, transparent 210px);
+  }
+  .hero > .container.hero-inner{position:static}
+  .hero-titlebar{
+    display:block;position:absolute;top:0;inset-inline:0;z-index:3;
+    padding:calc(var(--s-5) + 6px) var(--s-5) 0;
+  }
+  .hero-titlebar h1{font-size:clamp(1.5rem,6.6vw,1.9rem);margin-bottom:0}
+  .hero-titlebar .hero-pill{margin-bottom:10px}
+  .hero-inner{padding-block:var(--s-5) var(--s-6)}
+}
+@media (min-width:768px) and (max-width:1023px){
+  /* tablets: the landscape banner as a wide band above the copy */
+  .hero-banner{
+    position:relative;height:clamp(240px,42vw,360px);overflow:hidden;
+    -webkit-mask-image:linear-gradient(180deg,#000 74%,transparent 100%);
+    mask-image:linear-gradient(180deg,#000 74%,transparent 100%);
+  }
+  .hero-banner img{object-position:left center}
+  .hero-scrim{display:none}
+  .hero-inner{padding-block:var(--s-5) var(--s-6)}
+}
