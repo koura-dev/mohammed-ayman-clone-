@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تسجيل الدخول | منصة د. محمد أيمن</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Tajawal:wght@400;500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="icon-btn" href="index.html" aria-label="رجوع">›</a>
+    <a class="brand" href="index.html"><span class="logo-ph">اللوجو</span></a>
+    <div class="header-actions"><a class="btn btn-outline btn-sm" href="register.html">حساب جديد</a></div>
+  </div>
+</header>
+
+<main class="auth-wrap">
+  <div class="container">
+    <div class="auth-card">
+      <span class="logo-ph">اللوجو</span>
+      <h1>أهلاً تاني! جاهز للمذاكرة؟</h1>
+      <p class="sub">ادخل على حسابك بإدخال رقم الهاتف وكلمة المرور المسجل بهم من قبل.</p>
+
+      <div class="tabs" data-tabs="login">
+        <button class="tab is-active" data-panel="phone">تسجيل الدخول برقم التليفون</button>
+        <button class="tab" data-panel="code">تسجيل الدخول بالكود</button>
+      </div>
+
+      <!-- phone login -->
+      <form data-panel-id="phone" data-scope="login" data-stub="dashboard.html">
+        <div class="field">
+          <label for="phone">رقم الهاتف</label>
+          <div class="control"><input id="phone" name="phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" required></div>
+        </div>
+        <div class="field">
+          <label for="pass">كلمة السر</label>
+          <div class="control"><input id="pass" name="password" type="password" placeholder="••••••••" required></div>
+        </div>
+        <div class="small muted" style="margin-bottom:14px">هل نسيت كلمة السر؟ <a href="#" style="color:var(--gold-dark);font-weight:700">اضغط هنا</a></div>
+        <button class="btn btn-maroon btn-block btn-lg" type="submit">تسجيل الدخول</button>
+      </form>
+
+      <!-- code login -->
+      <form data-panel-id="code" data-scope="login" class="hidden" data-stub="dashboard.html">
+        <div class="field">
+          <label for="code">كود الدخول</label>
+          <div class="control"><input id="code" name="code" type="text" inputmode="numeric" placeholder="الكود اللي وصلك"></div>
+          <div class="hint">الكود صالح 5 دقايق بس، وبعدها اطلب كود جديد.</div>
+        </div>
+        <button class="btn btn-maroon btn-block" type="submit">أكّد وادخل حسابك</button>
+        <button class="btn btn-ghost btn-block mt-8" type="button">اطلب كود تاني</button>
+      </form>
+
+      <div class="divider">أو</div>
+      <button class="btn btn-blue btn-block" data-modal-open="tg-modal">Log in with Telegram</button>
+      <button class="btn btn-outline btn-block mt-8" data-modal-open="tg-modal">شوف إزاي تدخل بتيليجرام</button>
+
+      <p class="auth-alt">لا يوجد لديك حساب؟ <a href="register.html">انشئ حسابك الآن</a></p>
+    </div>
+  </div>
+</main>
+
+<div class="modal" id="tg-modal">
+  <div class="modal-card">
+    <button class="close" data-modal-close>✕</button>
+    <h2>الدخول بتيليجرام</h2>
+    <p>افتح تيليجرام، اضغط على زر تسجيل الدخول، ووافق على الطلب. الخطوة دي اختيارية وتقدر تكمل برقم الهاتف وكلمة السر.</p>
+    <div class="ph" style="height:150px;margin-bottom:14px" data-label="فيديو الشرح"></div>
+    <button class="btn btn-maroon btn-block" data-modal-close>تمام</button>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

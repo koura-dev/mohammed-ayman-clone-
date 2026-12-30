@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ملف المستخدم - الرئيسية | منصة د. محمد أيمن</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Tajawal:wght@400;500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="container">
+    <button class="icon-btn" data-drawer-open aria-label="القائمة">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <a class="brand" href="dashboard.html"><span class="logo-ph">اللوجو</span></a>
+    <span class="title">ملف المستخدم - الرئيسية</span>
+    <div class="header-actions" style="margin-inline-start:auto">
+      <button class="icon-btn" data-modal-open="notif-modal" aria-label="الإشعارات">🔔</button>
+      <button class="avatar-btn" data-modal-open="user-modal" aria-label="حسابي">م</button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer">
+  <div class="drawer-panel">
+    <div class="drawer-head"><span class="logo-ph">اللوجو</span><button class="icon-btn" data-drawer-close aria-label="إغلاق">✕</button></div>
+    <a href="dashboard.html">الرئيسية</a>
+    <a href="courses.html">الكورسات</a>
+    <a href="my-course.html">كورساتي</a>
+    <a href="account.html">حسابي والمحفظة</a>
+    <a href="recharge.html">الشحن</a>
+    <a href="suggestions.html">مقترحاتي</a>
+    <a href="question-bank.html">البنك بتاعي</a>
+    <a href="personal-exam.html">مراجعة أخطائي</a>
+    <a href="community.html">المنتدى</a>
+    <a href="favorites.html">المفضلة</a>
+    <a href="index.html">تسجيل الخروج</a>
+  </div>
+</div>
+
+<div class="container">
+  <div class="app-grid">
+
+    <aside class="side-nav">
+      <div class="side-card">
+        <div class="who">
+          <div class="ph ph-round" data-label=""></div>
+          <div><b>محمد عبد العزيز عبد الرحمن قوره</b><span>01145237482</span></div>
+        </div>
+        <div class="side-stats">
+          <div><b>0</b><span>كورسات منتهية</span></div>
+          <div><b>0</b><span>نقاط</span></div>
+        </div>
+      </div>
+      <div class="side-card mt-16">
+        <h4 style="font-family:var(--font-ui);font-size:13px;color:var(--maroon);margin-bottom:8px">اختيارات اخرى</h4>
+        <div class="side-list">
+        <a href="account.html">الملف الشخصي <span>‹</span></a>
+        <a href="courses.html">جداولي <span>‹</span></a>
+        <a href="account.html#security">الأمان و تاريخ تسجيل الدخول <span>‹</span></a>
+        <a href="account.html#center">ربط id السنتر <span>‹</span></a>
+        <a href="personal-exam.html">نتائج الامتحانات <span>‹</span></a>
+        <a href="question-bank.html">نتائج الواجب <span>‹</span></a>
+        <a href="courses.html">اللي لسة عليك <span>‹</span></a>
+        <a href="personal-exam.html">نتائج اختبارات السنتر <span>‹</span></a>
+        <a href="account.html#certificates">شهاداتي <span>‹</span></a>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+
+      <section class="card card-dark">
+        <div class="center" style="padding-bottom:12px">
+          <span class="eyebrow" style="color:#D8AA37">لوحة الشرف</span>
+          <h2 style="font-size:19px;margin:4px 0">أوائل الأسبوع</h2>
+          <p class="small" style="color:rgba(255,255,255,.8)">كمّل يا صديقي</p>
+        </div>
+
+        <div class="card" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);text-align:center">
+          <div class="ph" style="height:120px;background:rgba(255,255,255,.10);color:rgba(255,255,255,.7)" data-label="كارنيه"></div>
+          <h3 style="color:#fff;font-size:15px;margin:12px 0 6px">اسمك مش في الدفعة.. لسه</h3>
+          <p class="small" style="color:rgba(255,255,255,.8)">30 زميل في تالتة ثانوي طلع لهم كارنيه. اللوحة بتتجدد كل فترة، ذاكر وكمّل امتحاناتك وخلّي الكارنيه الجاي باسمك.</p>
+          <a class="btn btn-gold mt-16" href="courses.html">كمّل مذاكرة</a>
+        </div>
+
+        <div class="mt-16" data-carousel>
+          <div class="row" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <b style="color:#fff;font-size:14px">ماسي</b><span class="small" style="color:rgba(255,255,255,.75)">10 زملاء</span>
+          </div>
+          <div class="medal-row">
+            <article class="medal-card"><div class="ph avatar" data-label="صورة"></div><div class="tag">زميل الغد</div><div class="name">مارتينا يوسف منير الكسان</div></article>
+            <article class="medal-card"><div class="ph avatar" data-label="صورة"></div><div class="tag">زميل الغد</div><div class="name">سلسبيل مصطفى محمود على</div></article>
+            <article class="medal-card"><div class="ph avatar" data-label="صورة"></div><div class="tag">زميل الغد</div><div class="name">عبد اللطيف فرج عبد اللطيف</div></article>
+            <article class="medal-card"><div class="ph avatar" data-label="صورة"></div><div class="tag">زميل الغد</div><div class="name">دينا محمد أبوالوفا علي</div></article>
+          </div>
+        </div>
+
+        <div class="mt-16" data-carousel>
+          <div class="row" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <b style="color:#fff;font-size:14px">ذهبي</b><span class="small" style="color:rgba(255,255,255,.75)">10 زملاء</span>
+          </div>
+          <div class="medal-row">
+            <article class="medal-card"><div class="ph avatar" data-label="صورة"></div><div class="tag">زميل الغد</div><div class="name">جني محمد عبد الستار محمد</div></article>
+            <article class="medal-card"><div class="ph avatar" data-label="صورة"></div><div class="tag">زميل الغد</div><div class="name">Sama Mhmoued Ahmed Esaa</div></article>
+            <article class="medal-card"><div class="ph avatar" data-label="صورة"></div><div class="tag">زميل الغد</div><div class="name">احمد محمد شفيق حرب</div></article>
+          </div>
+        </div>
+
+        <div class="center mt-16">
+          <a class="btn btn-gold" href="honor-board.html">افتح دفعة تالتة ثانوي كاملة</a>
+          <p class="small" style="color:rgba(255,255,255,.75);margin-top:6px">فيها بحث بالاسم أو المدرسة وفلتر بالفئة</p>
+        </div>
+      </section>
+
+      <div class="stat-cards mt-16">
+        <div class="stat-card"><span>كورسات مكتملة</span><b>0</b></div>
+        <div class="stat-card"><span>كورساتك الحالية</span><b>0</b></div>
+        <div class="stat-card"><span>الفيديوهات المحفوظة</span><b>0</b></div>
+      </div>
+      <p class="small muted mt-8">* ابدأ أول كورس علشان نقدر نعرضلك بيانات نشاطك التعليمية بشكل دقيق!</p>
+
+      <section class="card mt-16 progress-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <h3>تقدمك</h3><b style="color:var(--gold-dark)">0 %</b>
+        </div>
+        <div class="progress-bar"><i style="width:0%"></i></div>
+        <p class="small muted mt-8">مقياس لكمية الدروس السابقة و المتبقية في كورساتك الحالية!</p>
+        <div class="legend mt-16"><span><i style="background:var(--maroon)"></i>الأسبوع الحالي</span><span><i style="background:var(--gold)"></i>الأسبوع الماضي</span></div>
+        <div class="chart">
+          <svg viewBox="0 0 300 150" preserveAspectRatio="none">
+            <line x1="0" y1="30" x2="300" y2="30" stroke="#F1E4E4"/><line x1="0" y1="70" x2="300" y2="70" stroke="#F1E4E4"/>
+            <line x1="0" y1="110" x2="300" y2="110" stroke="#F1E4E4"/>
+            <polyline points="10,140 70,140 130,140 190,140 250,140 295,140" fill="none" stroke="#480E0E" stroke-width="2"/>
+            <circle cx="10" cy="140" r="3" fill="#480E0E"/><circle cx="70" cy="140" r="3" fill="#480E0E"/>
+            <circle cx="130" cy="140" r="3" fill="#480E0E"/><circle cx="190" cy="140" r="3" fill="#480E0E"/>
+            <circle cx="250" cy="140" r="3" fill="#480E0E"/><circle cx="295" cy="140" r="3" fill="#480E0E"/>
+          </svg>
+        </div>
+      </section>
+
+      <section class="card mt-16">
+        <h3 style="font-size:16px;margin-bottom:10px">الكورسات اللي مشترك فيها</h3>
+        <div class="empty">
+          <div class="ph" data-label=""></div>
+          انت غير مشترك بأي كورس حتى الآن!
+        </div>
+        <a class="btn btn-maroon btn-block" href="courses.html">تصفح الكورسات</a>
+      </section>
+
+      <h2 class="section-title mt-24" style="font-size:18px">الكورسات المقترحة</h2>
+      <div class="course-grid">
+        <article class="course-card">
+          <div class="ph thumb" data-label="صورة الكورس"></div>
+          <div class="body">
+            <div class="row"><span class="badge">٣ ث</span></div>
+            <h3>معسكر الدعامة و الحركة</h3>
+            <p class="desc">أهم أفكار الدعامة والحركة في الإنسان بشكل مركز.</p>
+            <div class="price"><b>80 جنيه</b><span class="old">بدلاً من 110.00 جنيهاً</span></div>
+            <div class="course-actions">
+              <a class="btn btn-outline btn-sm" href="my-course.html">الدخول للكورس</a>
+              <a class="btn btn-maroon btn-sm" href="course.html">الإشتراك في الكورس</a>
+            </div>
+          </div>
+        </article>
+        <article class="course-card">
+          <div class="ph thumb" data-label="صورة الكورس"></div>
+          <div class="body">
+            <div class="row"><span class="badge">٣ ث</span></div>
+            <h3>كورس الهرمونات كاملاً</h3>
+            <p class="desc">الفصل كامل بشرح تفصيلي ومراجعة.</p>
+            <div class="price"><b>200 جنيه</b><span class="old">بدلاً من 320.00 جنيهاً</span></div>
+            <div class="course-actions">
+              <a class="btn btn-outline btn-sm" href="my-course.html">الدخول للكورس</a>
+              <a class="btn btn-maroon btn-sm" href="course.html">الإشتراك في الكورس</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <span class="logo-ph">اللوجو</span>
+    <p class="small muted mt-8">جميع الحقوق محفوظة © 2026</p>
+    <div class="footer-cols">
+      <div><h4>الصفحات</h4><ul>
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="index.html">المساعدة</a></li>
+      </ul></div>
+      <div><h4>السوشيال ميديا</h4><ul>
+        <li><a href="#">فيسبوك</a></li><li><a href="#">انستجرام</a></li><li><a href="#">يوتيوب</a></li>
+      </ul></div>
+      <div><h4>تواصل مع دعم دكتور محمد أيمن من هنا</h4><ul><li><a href="#">المساعدة</a></li></ul></div>
+    </div>
+    <div class="copyright">Developed by Omar , Emad<br>and Powered true</div>
+  </div>
+</footer>
+
+<div class="modal" id="notif-modal">
+  <div class="modal-card">
+    <button class="close" data-modal-close>✕</button>
+    <h2>الإشعارات</h2>
+    <p>مفيش إشعارات جديدة دلوقتي.</p>
+    <button class="btn btn-maroon btn-block" data-modal-close>تمام</button>
+  </div>
+</div>
+
+<div class="modal" id="user-modal">
+  <div class="modal-card">
+    <button class="close" data-modal-close>✕</button>
+    <h2>حسابي</h2>
+    <p>محمد عبد العزيز عبد الرحمن قوره — 01145237482</p>
+    <a class="btn btn-maroon btn-block" href="account.html">الملف الشخصي</a>
+    <a class="btn btn-ghost btn-block mt-8" href="index.html">تسجيل الخروج</a>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

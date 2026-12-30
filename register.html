@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إنشاء حساب | منصة د. محمد أيمن</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Tajawal:wght@400;500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="icon-btn" href="login.html" aria-label="رجوع">›</a>
+    <a class="brand" href="index.html"><span class="logo-ph">اللوجو</span></a>
+    <div class="header-actions"><a class="btn btn-outline btn-sm" href="login.html">تسجيل الدخول</a></div>
+  </div>
+</header>
+
+<main class="auth-wrap">
+  <div class="container">
+    <form class="auth-card" data-multistep data-stub="dashboard.html">
+      <span class="logo-ph">اللوجو</span>
+      <h1>انشئ حسابك الآن</h1>
+      <p class="sub">ادخل بياناتك بشكل صحيح للحصول على أفضل تجربة داخل الموقع.</p>
+
+      <div class="steps">
+        <span class="s is-done"></span><span class="s"></span><span class="s"></span>
+      </div>
+
+      <!-- step 1 -->
+      <section data-step>
+        <div class="row" style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+          <span class="badge badge-gold">طالب يدرس في مصر</span>
+          <span class="small muted">التصنيف بيتحدد حسب صفك الدراسي</span>
+        </div>
+
+        <div class="field">
+          <label for="n1">الاسم الأول</label>
+          <div class="control"><input id="n1" name="first" required></div>
+        </div>
+        <div class="field">
+          <label for="n2">الاسم الثاني</label>
+          <div class="control"><input id="n2" name="second" required></div>
+        </div>
+        <div class="field">
+          <label for="n3">الاسم الثالث</label>
+          <div class="control"><input id="n3" name="third"></div>
+        </div>
+        <div class="field">
+          <label for="n4">الاسم الأخير</label>
+          <div class="control"><input id="n4" name="last" required></div>
+        </div>
+        <div class="field">
+          <label for="rphone">رقم الهاتف</label>
+          <div class="control"><input id="rphone" name="phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" required></div>
+          <div class="hint">هيتم إرسال كود تحقق على الرقم ده.</div>
+        </div>
+
+        <button class="btn btn-gold btn-block btn-lg" type="button" data-next>التالي</button>
+      </section>
+
+      <!-- step 2 -->
+      <section data-step class="hidden">
+        <div class="field">
+          <label for="year">الصف الدراسي</label>
+          <div class="control">
+            <select id="year" name="year">
+              <option>الصف الأول الثانوي</option>
+              <option>الصف الثاني الثانوي</option>
+              <option selected>الصف الثالث الثانوي</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="pw1">كلمة السر</label>
+          <div class="control"><input id="pw1" name="password" type="password" required></div>
+        </div>
+        <div class="field">
+          <label for="pw2">تأكيد كلمة السر</label>
+          <div class="control"><input id="pw2" name="password2" type="password" required></div>
+        </div>
+        <div class="field">
+          <label for="otp">كود التحقق</label>
+          <div class="control"><input id="otp" name="otp" inputmode="numeric" placeholder="6 أرقام"></div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-ghost" type="button" data-prev>السابق</button>
+          <button class="btn btn-maroon btn-block" type="button" data-next>إنشاء الحساب</button>
+        </div>
+      </section>
+
+      <!-- step 3 -->
+      <section data-step class="hidden center">
+        <div class="ph" style="width:78px;height:78px;margin:0 auto 14px;border-radius:22px" data-label="✓"></div>
+        <h2 style="font-size:18px;margin-bottom:6px">تم إنشاء حسابك</h2>
+        <p class="small muted" style="margin-bottom:16px">تقدر دلوقتي تدخل على حسابك وتبدأ أول كورس.</p>
+        <a class="btn btn-maroon btn-block" href="dashboard.html">الدخول للمنصة</a>
+      </section>
+
+      <p class="auth-alt">يوجد لديك حساب بالفعل؟ <a href="login.html">ادخل إلى حسابك الآن</a></p>
+    </form>
+  </div>
+</main>
+
+<script src="js/main.js"></script>
+</body>
+</html>
