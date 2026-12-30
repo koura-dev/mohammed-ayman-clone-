@@ -9,13 +9,35 @@
   var motionOK = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------------- API ---------------- */
+  /* الـAPI ممكن يكون على نفس الدومين أو على دومين تاني (Vercel).
+     العنوان كله في js/config.js — متغيّر واحد بس. */
+  var API_BASE = String(window.MP_API_BASE || '').replace(/\/+$/, '');
+  var CREDS = API_BASE ? 'include' : 'same-origin';
+  var serverProbe = null;
+  function probeServer() {
+    if (!serverProbe) {
+      serverProbe = fetch(API_BASE + '/api/health', { credentials: CREDS }).then(function (r) {
+        return r.ok;
+      }, function () { return false; });
+    }
+    return serverProbe;
+  }
+  function offlineError() {
+    var e = new Error('تعذّر الوصول للسيرفر.');
+    e.offline = true;
+    return e;
+  }
+
   function api(path, opts) {
-    var options = Object.assign({ credentials: 'same-origin', headers: {} }, opts || {});
+    var options = Object.assign({ credentials: CREDS, headers: {} }, opts || {});
     if (options.body && typeof options.body === 'object') {
       options.headers['Content-Type'] = 'application/json';
       options.body = JSON.stringify(options.body);
     }
-    return fetch(path, options).then(function (res) {
+    return probeServer().then(function (ok) {
+      if (!ok) throw offlineError();
+      return fetch(API_BASE + path, options);
+    }).then(function (res) {
       return res.text().then(function (text) {
         var data = {};
         try { data = text ? JSON.parse(text) : {}; } catch (e) { data = {}; }
