@@ -5,95 +5,71 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الرئيسية | منصة د. محمود محمد ضيف — العلوم المتكاملة والأحياء والجيولوجيا</title>
 <meta name="description" content="منصة الدكتور محمود محمد ضيف لتدريس العلوم المتكاملة والأحياء والجيولوجيا للثانوية العامة بطريقة مبسطة ومنظمة.">
+<meta name="theme-color" content="#081C29">
 <link rel="icon" type="image/png" href="logo.png">
+<link rel="preload" as="image" href="assets/hero-biology.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Tajawal:wght@400;500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Tajawal:wght@700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&amp;family=Tajawal:wght@700;800&amp;display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
-<!-- ================= header ================= -->
+<a class="skip-link" href="#main">تخطي إلى المحتوى</a>
 <header class="site-header">
   <div class="container">
-    <button class="icon-btn" data-drawer-open aria-label="القائمة">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-    </button>
-    <a class="brand" href="index.html"><span class="logo-ph">د. محمود محمد ضيف</span></a>
-    <nav class="nav-links" aria-label="التنقل الرئيسي">
-      <a href="index.html">الرئيسية</a>
-      <a href="year-3.html">الكورسات</a>
-      <a href="honor-board.html">لوحة الشرف</a>
-      <a href="store-locator.html">منافذ الشحن</a>
-    </nav>
+    <button class="icon-btn" data-drawer-open aria-label="القائمة" aria-controls="drawer" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <a class="brand" href="index.html"><span class="logo-ph"><span class="logo-word">د. محمود محمد ضيف</span></span></a>
+    <nav class="nav-links" aria-label="التنقل الرئيسي"><a href="index.html">الرئيسية</a><a href="year-3.html">الكورسات</a><a href="honor-board.html">لوحة الشرف</a><a href="store-locator.html">منافذ الشحن</a></nav>
     <div class="header-actions">
-      <a class="btn btn-outline btn-sm" href="login.html">تسجيل الدخول</a>
+      <a class="btn btn-outline btn-sm" href="login.html">دخول</a>
       <a class="btn btn-gold btn-sm" href="register.html">حساب جديد</a>
     </div>
   </div>
 </header>
-
-<div class="drawer" id="drawer">
-  <div class="drawer-panel">
-    <div class="drawer-head">
-      <span class="logo-ph">د. محمود محمد ضيف</span>
-      <button class="icon-btn" data-drawer-close aria-label="إغلاق">✕</button>
-    </div>
-    <a href="index.html">الرئيسية <span>‹</span></a>
-    <a href="year-1.html">الصف الأول الثانوي — علوم متكاملة <span>‹</span></a>
-    <a href="year-2.html">الصف الثاني الثانوي — أحياء وجيولوجيا <span>‹</span></a>
-    <a href="year-3.html">الصف الثالث الثانوي — أحياء وجيولوجيا <span>‹</span></a>
-    <a href="honor-board.html">لوحة الشرف <span>‹</span></a>
-    <a href="store-locator.html">منافذ الشحن <span>‹</span></a>
-    <a href="login.html">تسجيل الدخول <span>‹</span></a>
-    <a href="register.html">إنشاء حساب <span>‹</span></a>
+<div class="drawer" id="drawer" inert>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="القائمة">
+    <div class="drawer-head"><span class="logo-ph"><span class="logo-word">د. محمود محمد ضيف</span></span><button class="icon-btn" data-drawer-close aria-label="إغلاق">✕</button></div>
+    <a href="index.html">الرئيسية <span aria-hidden="true">‹</span></a><a href="year-3.html">الكورسات <span aria-hidden="true">‹</span></a><a href="honor-board.html">لوحة الشرف <span aria-hidden="true">‹</span></a><a href="store-locator.html">منافذ الشحن <span aria-hidden="true">‹</span></a><a href="login.html">تسجيل الدخول <span aria-hidden="true">‹</span></a><a href="register.html">إنشاء حساب <span aria-hidden="true">‹</span></a>
   </div>
 </div>
 
-<!-- ================= hero ================= -->
-<section class="hero">
-  <video class="hero-bg-video" autoplay muted loop playsinline poster="assets/hero-biology.jpg" aria-hidden="true">
-    <source src="assets/hero-science.mp4" type="video/mp4">
+<section id="main" class="hero">
+  <video class="hero-bg-video" autoplay muted loop playsinline data-ambient
+         poster="assets/hero-biology.jpg" aria-hidden="true" tabindex="-1">
+    <source src="assets/hero-dna.mp4" type="video/mp4">
   </video>
   <div class="hero-video-overlay" aria-hidden="true"></div>
   <div class="container hero-inner">
     <div class="hero-split">
-      <div>
-        <div class="hero-pill">
-          <span class="dot-live" aria-hidden="true"></span>
-          <span>علوم متكاملة • أحياء • جيولوجيا</span>
-        </div>
+      <div class="stagger">
+        <div class="hero-pill"><span class="dot-live" aria-hidden="true"></span><span>علوم متكاملة • أحياء • جيولوجيا</span></div>
         <h1>الدكتور محمود محمد ضيف</h1>
         <p class="lead">معًا نحو مستقبل علمي أفضل — شرح مبسط ومنظم لمنهج العلوم المتكاملة والأحياء والجيولوجيا للثانوية العامة، مع بنوك أسئلة وامتحانات تفاعلية ومتابعة مستمرة.</p>
         <div class="hero-ctas">
           <a class="btn btn-gold btn-lg" href="register.html">إنشاء حساب جديد</a>
           <a class="btn btn-outline-light btn-lg" href="year-3.html">تصفح الكورسات</a>
         </div>
-        <div class="stats" data-stats-container>
+        <div class="stats">
           <div class="stat"><b>٣</b><span>صفوف دراسية</span></div>
-          <div class="stat"><b>٣</b><span>مواد علمية متكاملة</span></div>
-          <div class="stat"><b>٢٤/٧</b><span>متابعة ودعم فني</span></div>
+          <div class="stat"><b>٣</b><span>مواد علمية</span></div>
+          <div class="stat"><b>٢٤/٧</b><span>متابعة ودعم</span></div>
         </div>
       </div>
-
       <div class="hero-media hero-media-portrait">
-        <img src="pv.png" alt="الدكتور محمود محمد ضيف — أستاذ العلوم المتكاملة والأحياء والجيولوجيا">
+        <img src="pv.jpg" alt="الدكتور محمود محمد ضيف" width="543" height="724" fetchpriority="high" decoding="async">
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= about ================= -->
 <section class="section">
   <div class="container container-narrow">
     <div class="about-card center reveal">
-      <div class="about-portrait">
-        <img src="pv.png" alt="الدكتور محمود محمد ضيف">
-      </div>
+      <div class="about-portrait"><img src="pv-avatar.jpg" alt="الدكتور محمود محمد ضيف" width="112" height="112" loading="lazy"></div>
       <span class="eyebrow">عن المحاضر</span>
       <h2 class="section-title">الدكتور محمود محمد ضيف</h2>
       <p class="section-sub">أستاذ العلوم المتكاملة والأحياء والجيولوجيا لطلاب الثانوية العامة. نعتمد على الفهم العميق وربط الأفكار العلمية بالرسومات والتطبيقات العملية، لتجهيز الطالب بثقة كاملة لامتحانات نهاية العام.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px">
+      <div class="row mt-16" style="justify-content:center">
         <span class="badge badge-gold">العلوم المتكاملة — ١ ث</span>
         <span class="badge">الأحياء — ٢ و ٣ ث</span>
         <span class="badge badge-green">الجيولوجيا وعلوم الأرض</span>
@@ -102,47 +78,43 @@
   </div>
 </section>
 
-<!-- ================= years ================= -->
 <section class="section section-tint">
   <div class="container">
     <div class="section-head reveal">
       <span class="eyebrow">المراحل الدراسية</span>
       <h2 class="section-title">اختر صفك الدراسي</h2>
     </div>
-    <div class="year-list reveal" data-levels-container>
+    <div class="year-list reveal">
       <a class="year-card" href="year-1.html">
-        <span class="num">١</span>
+        <span class="num" aria-hidden="true">١</span>
         <span><h3>الصف الأول الثانوي</h3><p>العلوم المتكاملة — شرح ومراجعات</p></span>
-        <span class="arrow">‹</span>
+        <span class="arrow" aria-hidden="true">‹</span>
       </a>
       <a class="year-card" href="year-2.html">
-        <span class="num">٢</span>
+        <span class="num" aria-hidden="true">٢</span>
         <span><h3>الصف الثاني الثانوي</h3><p>الأحياء وعلوم الأرض (الجيولوجيا)</p></span>
-        <span class="arrow">‹</span>
+        <span class="arrow" aria-hidden="true">‹</span>
       </a>
       <a class="year-card" href="year-3.html">
-        <span class="num">٣</span>
+        <span class="num" aria-hidden="true">٣</span>
         <span><h3>الصف الثالث الثانوي</h3><p>الأحياء والجيولوجيا — الثانوية العامة</p></span>
-        <span class="arrow">‹</span>
+        <span class="arrow" aria-hidden="true">‹</span>
       </a>
     </div>
   </div>
 </section>
 
-<!-- ================= featured courses ================= -->
 <section class="section">
   <div class="container">
     <div class="section-head reveal">
       <span class="eyebrow">أحدث المحتوى</span>
       <h2 class="section-title">أبرز الكورسات المتاحة</h2>
     </div>
-    <div class="course-grid reveal" data-courses-container>
-      <article class="course-card">
-        <div class="ph thumb has-media">
-          <img src="assets/course-skeleton.jpg" alt="الأحياء — الدعامة والحركة">
-        </div>
+    <div class="course-grid reveal">
+      <article class="course-card" data-card-cat="bio">
+        <div class="ph thumb has-media"><img src="assets/course-skeleton.jpg" alt="الأحياء — الدعامة والحركة" width="480" height="300" loading="lazy"></div>
         <div class="body">
-          <div class="row"><span class="badge">٣ ث</span><span class="badge badge-green">أحياء</span></div>
+          <div class="row"><span class="badge">٣ ث</span><span class="badge bio">أحياء</span></div>
           <h3>الدعامة والحركة في الكائنات الحية</h3>
           <p class="desc">شرح تفصيلي للفصل الأول كامل مع تدريبات ورسومات توضيحية وامتحان شامل.</p>
           <div class="price"><b>300 ج.م</b><span class="old">بدلاً من 450 ج.م</span></div>
@@ -151,12 +123,8 @@
             <a class="btn btn-maroon btn-sm" href="course.html">اشترك الآن</a>
           </div>
         </div>
-      </article>
-
-      <article class="course-card">
-        <div class="ph thumb has-media">
-          <img src="assets/course-geology.jpg" alt="الجيولوجيا وعلوم الأرض">
-        </div>
+      </article><article class="course-card" data-card-cat="geo">
+        <div class="ph thumb has-media"><img src="assets/course-geology.jpg" alt="الجيولوجيا وعلوم الأرض" width="480" height="300" loading="lazy"></div>
         <div class="body">
           <div class="row"><span class="badge">٣ ث</span><span class="badge badge-gold">جيولوجيا</span></div>
           <h3>كورس الجيولوجيا وعلوم الأرض</h3>
@@ -167,12 +135,8 @@
             <a class="btn btn-maroon btn-sm" href="course.html">اشترك الآن</a>
           </div>
         </div>
-      </article>
-
-      <article class="course-card">
-        <div class="ph thumb has-media">
-          <img src="assets/hero-biology.jpg" alt="العلوم المتكاملة — الصف الأول الثانوي">
-        </div>
+      </article><article class="course-card" data-card-cat="integrated">
+        <div class="ph thumb has-media"><img src="assets/hero-biology.jpg" alt="العلوم المتكاملة — الصف الأول الثانوي" width="480" height="300" loading="lazy"></div>
         <div class="body">
           <div class="row"><span class="badge">١ ث</span><span class="badge badge-green">علوم متكاملة</span></div>
           <h3>العلوم المتكاملة — الترم الأول</h3>
@@ -185,179 +149,151 @@
         </div>
       </article>
     </div>
-    <div class="center mt-24">
-      <a class="btn btn-outline" href="year-3.html">عرض جميع الكورسات</a>
+    <div class="center mt-24"><a class="btn btn-outline" href="courses.html">عرض جميع الكورسات</a></div>
+  </div>
+</section>
+
+<section class="section section-night">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">المواد</span>
+      <h2 class="section-title">ماذا ندرس؟</h2>
+      <p class="section-sub">الأحياء والجيولوجيا هما مادة الثانوية العامة هنا، وكل واحدة ليها مسارها ومذكراتها وبنك أسئلتها.</p>
+    </div>
+    <div class="subject-band reveal">
+      <article class="subject-panel">
+        <video muted loop playsinline data-ambient poster="assets/hero-biology.jpg" aria-hidden="true" tabindex="-1">
+          <source src="assets/hero-cells.mp4" type="video/mp4">
+        </video>
+        <div class="inner">
+          <h3>الأحياء</h3>
+          <p>من الدعامة والحركة إلى التنسيق الهرموني والتكاثر، بشرح يربط التركيب بالوظيفة.</p>
+          <ul>
+            <li>شرح تفصيلي مع رسومات توضيحية</li>
+            <li>بنك أسئلة وامتحانات بعد كل درس</li>
+            <li>مراجعات نهائية وخرائط ذهنية</li>
+          </ul>
+        </div>
+      </article>
+      <article class="subject-panel">
+        <video muted loop playsinline data-ambient poster="assets/course-geology.jpg" aria-hidden="true" tabindex="-1">
+          <source src="assets/hero-minerals.mp4" type="video/mp4">
+        </video>
+        <div class="inner">
+          <h3>الجيولوجيا وعلوم الأرض</h3>
+          <p>المعادن والصخور والزلازل والبراكين والتراكيب الجيولوجية بأمثلة من الواقع.</p>
+          <ul>
+            <li>شرح المبسط للمفاهيم الصعبة</li>
+            <li>تدريبات على أسئلة النظام الجديد</li>
+            <li>مراجعة ليلة الامتحان</li>
+          </ul>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- ================= features ================= -->
 <section class="section section-tint">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">ليه منصة د. محمود محمد ضيف؟</span>
-      <h2 class="section-title">مميزات المنصة</h2>
+      <span class="eyebrow">المميزات</span>
+      <h2 class="section-title">ليه منصة د. محمود محمد ضيف؟</h2>
     </div>
-    <div class="features-grid reveal" data-features-container>
+    <div class="features-grid reveal">
       <div class="feature">
-        <span class="ico has-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-        </span>
-        <div>
-          <h3>شرح مبسط بجودة عالية</h3>
-          <p>محاضرات مسجلة بدقة عالية مع تقسيم واضح للأفكار وربط الرسومات العلمية لتسهيل الفهم والحفظ.</p>
-        </div>
-      </div>
-
-      <div class="feature">
-        <span class="ico has-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-        </span>
-        <div>
-          <h3>امتحانات وبنك أسئلة شامل</h3>
-          <p>اختبارات إلكترونية بعد كل محاضرة بنظام الأسئلة الحديثة مع إمكانية مراجعة أخطائك في أي وقت.</p>
-        </div>
-      </div>
-
-      <div class="feature">
-        <span class="ico has-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-        </span>
-        <div>
-          <h3>مذكرات ومراجعات نهائية</h3>
-          <p>ملفات تلخيص منظمة وخرائط ذهنية لكل باب في العلوم المتكاملة والأحياء والجيولوجيا.</p>
-        </div>
-      </div>
-
-      <div class="feature">
-        <span class="ico has-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
-        </span>
-        <div>
-          <h3>متابعة مستوى الطالب</h3>
-          <p>تقارير دورية لنسبة الإنجاز والدرجات لتحديد نقاط القوة والعمل على تحسين نقاط الضعف.</p>
-        </div>
-      </div>
-
-      <div class="feature">
-        <span class="ico has-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-        </span>
-        <div>
-          <h3>دعم فني وعلمي مستمر</h3>
-          <p>فريق متابعة للرد على استفسارات الطلاب وتقديم المساعدة التقنية في أي وقت.</p>
-        </div>
-      </div>
-
-      <div class="feature">
-        <span class="ico has-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
-        </span>
-        <div>
-          <h3>طرق شحن متعددة وسهلة</h3>
-          <p>شحن رصيد الحساب بكل سهولة عبر أكواد الكروت من منافذ التوزيع أو الدفع الإلكتروني.</p>
-        </div>
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></span>
+        <div><h3>شرح مبسط بجودة عالية</h3><p>محاضرات مسجلة بدقة عالية مع تقسيم واضح للأفكار وربط الرسومات العلمية لتسهيل الفهم والحفظ.</p></div>
+      </div><div class="feature">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+        <div><h3>امتحانات وبنك أسئلة شامل</h3><p>اختبارات إلكترونية بعد كل محاضرة بنظام الأسئلة الحديثة مع إمكانية مراجعة أخطائك في أي وقت.</p></div>
+      </div><div class="feature">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+        <div><h3>مذكرات ومراجعات نهائية</h3><p>ملفات تلخيص منظمة وخرائط ذهنية لكل باب في العلوم المتكاملة والأحياء والجيولوجيا.</p></div>
+      </div><div class="feature">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></span>
+        <div><h3>متابعة مستوى الطالب</h3><p>تقارير دورية لنسبة الإنجاز والدرجات لتحديد نقاط القوة والعمل على تحسين نقاط الضعف.</p></div>
+      </div><div class="feature">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>
+        <div><h3>دعم فني وعلمي مستمر</h3><p>فريق متابعة للرد على استفسارات الطلاب وتقديم المساعدة التقنية في أي وقت.</p></div>
+      </div><div class="feature">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>
+        <div><h3>طرق شحن متعددة وسهلة</h3><p>شحن رصيد الحساب بكل سهولة عبر أكواد الكروت من منافذ التوزيع أو الدفع الإلكتروني.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= honor board ================= -->
 <section class="honor-wrap">
   <div class="container">
     <div class="honor-head">
-      <span class="eyebrow" style="color:var(--gold-light);background:rgba(226,183,75,.16)">لوحة الشرف</span>
-      <h2>متفوقو منصة د. محمود محمد ضيف</h2>
-      <div class="medal-tabs" data-tabs="honor">
-        <button class="chip is-active">الأول الثانوي</button>
-        <button class="chip">الثاني الثانوي</button>
-        <button class="chip">الثالث الثانوي</button>
-      </div>
+      <span class="eyebrow">لوحة الشرف</span>
+      <h2>متفوقو المنصة</h2>
+      <p>الأسماء تظهر بعد كل امتحان شهري حسب الصف والمستوى.</p>
     </div>
-
-    <div class="empty" style="color:rgba(255,255,255,.82)" data-honor-container>
-      يتم تحديث أسماء الطلاب المتفوقين بعد كل امتحان شهري.
-    </div>
-
-    <div class="center mt-16">
-      <a class="btn btn-gold" href="honor-board.html">عرض لوحة الشرف</a>
-    </div>
+    <div class="empty" data-live="honor" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.16);color:var(--on-night-muted)"></div>
+    <div class="center mt-16"><a class="btn btn-gold" href="honor-board.html">عرض لوحة الشرف</a></div>
   </div>
 </section>
 
-<!-- ================= stores ================= -->
 <section class="section">
   <div class="container container-narrow">
     <div class="section-head reveal">
       <span class="eyebrow">التوزيع</span>
       <h2 class="section-title">منافذ بيع كروت الشحن</h2>
     </div>
-    <div class="card empty reveal" data-stores-container>
-      يمكنك معرفة أقرب منفذ بيع أو الشحن الإلكتروني مباشرة من صفحة الشحن.
-      <div class="mt-16">
-        <a class="btn btn-maroon btn-sm" href="store-locator.html">عرض المنافذ</a>
-        <a class="btn btn-outline btn-sm" href="recharge.html">الشحن الإلكتروني</a>
-      </div>
+    <div class="card empty reveal" data-live="stores"></div>
+    <div class="center mt-16">
+      <a class="btn btn-maroon btn-sm" href="store-locator.html">عرض المنافذ</a>
+      <a class="btn btn-outline btn-sm" href="recharge.html">الشحن الإلكتروني</a>
     </div>
   </div>
 </section>
 
-<!-- ================= closing cta ================= -->
 <section class="section section-tint">
   <div class="container container-narrow">
     <div class="cta-band reveal">
       <h2>جاهز تبدأ رحلة التفوق مع د. محمود محمد ضيف؟</h2>
-      <p>سجل حسابك الآن وابدأ في مذاكرة العلوم المتكاملة والأحياء والجيولوجيا بطريقة منظمة وممتعة.</p>
+      <p>سجل حسابك الآن وابدأ في مذاكرة العلوم المتكاملة والأحياء والجيولوجيا بطريقة منظمة.</p>
       <a class="btn btn-gold btn-lg" href="register.html">ابدأ الآن</a>
     </div>
   </div>
 </section>
 
-<!-- ================= footer ================= -->
 <footer class="site-footer">
   <div class="container">
-    <span class="logo-ph">د. محمود محمد ضيف</span>
-    <p class="small muted mt-8">منصة الدكتور محمود محمد ضيف — أستاذ العلوم المتكاملة والأحياء والجيولوجيا</p>
-
+    <span class="logo-ph"><span class="logo-word">د. محمود محمد ضيف</span></span>
+    <p class="mt-8">منصة د. محمود محمد ضيف — العلوم المتكاملة والأحياء والجيولوجيا للثانوية العامة</p>
     <div class="footer-cols">
       <div>
-        <h4>الصفحات</h4>
+        <h2>الصفوف</h2>
         <ul>
-          <li><a href="index.html">الرئيسية</a></li>
           <li><a href="year-1.html">الصف الأول الثانوي</a></li>
           <li><a href="year-2.html">الصف الثاني الثانوي</a></li>
           <li><a href="year-3.html">الصف الثالث الثانوي</a></li>
         </ul>
       </div>
       <div>
-        <h4>الحساب</h4>
+        <h2>الحساب</h2>
         <ul>
           <li><a href="login.html">تسجيل الدخول</a></li>
-          <li><a href="register.html">إنشاء حساب جديد</a></li>
-          <li><a href="honor-board.html">لوحة الشرف</a></li>
+          <li><a href="register.html">إنشاء حساب</a></li>
+          <li><a href="account.html">الحساب والمحفظة</a></li>
         </ul>
       </div>
       <div>
-        <h4>الدعم</h4>
+        <h2>المنصة</h2>
         <ul>
-          <li><a href="suggestions.html">المساعدة والمقترحات</a></li>
+          <li><a href="honor-board.html">لوحة الشرف</a></li>
           <li><a href="store-locator.html">منافذ الشحن</a></li>
-          <li><a href="recharge.html">شحن الرصيد</a></li>
+          <li><a href="suggestions.html">المساعدة والمقترحات</a></li>
         </ul>
       </div>
     </div>
-
     <div class="copyright">© 2026 منصة د. محمود محمد ضيف — جميع الحقوق محفوظة</div>
   </div>
 </footer>
-
-<div class="floating-bar">
-  <button class="fab" type="button" aria-label="المساعدة">?</button>
-  <button class="fab fab-chat" type="button" aria-label="الدعم">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-  </button>
-</div>
-
+<script src="js/app.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
+

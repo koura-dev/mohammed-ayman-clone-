@@ -4,78 +4,93 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>تسجيل الدخول | منصة د. محمود محمد ضيف</title>
+<meta name="description" content="تسجيل الدخول إلى منصة الدكتور محمود محمد ضيف برقم الهاتف وكلمة السر.">
+<meta name="theme-color" content="#081C29">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Tajawal:wght@400;500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Tajawal:wght@700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&amp;family=Tajawal:wght@700;800&amp;display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
+<a class="skip-link" href="#main">تخطي إلى المحتوى</a>
 <header class="site-header">
   <div class="container">
-    <a class="icon-btn" href="index.html" aria-label="رجوع">›</a>
-    <a class="brand" href="index.html"><span class="logo-ph">د. محمود محمد ضيف</span></a>
-    <div class="header-actions"><a class="btn btn-outline btn-sm" href="register.html">حساب جديد</a></div>
+    
+    <a class="brand" href="index.html"><span class="logo-ph"><span class="logo-word">د. محمود محمد ضيف</span></span></a>
+    <nav class="nav-links" aria-label="التنقل الرئيسي"><a href="index.html">الرئيسية</a><a href="year-3.html">الكورسات</a><a href="honor-board.html">لوحة الشرف</a><a href="store-locator.html">منافذ الشحن</a></nav>
+    <div class="header-actions">
+      <a class="btn btn-outline btn-sm" href="login.html">دخول</a>
+      <a class="btn btn-gold btn-sm" href="register.html">حساب جديد</a>
+    </div>
   </div>
 </header>
+<div class="drawer" id="drawer" inert>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="القائمة">
+    <div class="drawer-head"><span class="logo-ph"><span class="logo-word">د. محمود محمد ضيف</span></span><button class="icon-btn" data-drawer-close aria-label="إغلاق">✕</button></div>
+    <a href="index.html">الرئيسية <span aria-hidden="true">‹</span></a><a href="year-3.html">الكورسات <span aria-hidden="true">‹</span></a><a href="honor-board.html">لوحة الشرف <span aria-hidden="true">‹</span></a><a href="store-locator.html">منافذ الشحن <span aria-hidden="true">‹</span></a><a href="login.html">تسجيل الدخول <span aria-hidden="true">‹</span></a><a href="register.html">إنشاء حساب <span aria-hidden="true">‹</span></a>
+  </div>
+</div>
 
-<main class="auth-wrap">
+<main id="main" class="auth-wrap">
   <div class="container">
     <div class="auth-card">
-      <span class="logo-ph">د. محمود محمد ضيف</span>
+      <span class="logo-ph"><span class="logo-word">د. محمود محمد ضيف</span></span>
       <h1>أهلاً تاني! جاهز للمذاكرة؟</h1>
-      <p class="sub">ادخل على حسابك بإدخال رقم الهاتف وكلمة المرور المسجل بهم من قبل.</p>
-
-      <div class="tabs" data-tabs="login">
-        <button class="tab is-active" data-panel="phone">تسجيل الدخول برقم التليفون</button>
-        <button class="tab" data-panel="code">تسجيل الدخول بالكود</button>
-      </div>
-
-      <!-- phone login -->
-      <form data-panel-id="phone" data-scope="login" data-stub="dashboard.html">
+      <p class="sub">ادخل برقم الهاتف وكلمة المرور المسجل بهم من قبل.</p>
+      <form data-panel-id="phone" data-scope="login" data-stub="dashboard.html" novalidate>
         <div class="field">
           <label for="phone">رقم الهاتف</label>
-          <div class="control"><input id="phone" name="phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" required></div>
+          <div class="control"><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required></div>
         </div>
         <div class="field">
           <label for="pass">كلمة السر</label>
-          <div class="control"><input id="pass" name="password" type="password" placeholder="••••••••" required></div>
+          <div class="control"><input id="pass" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required></div>
         </div>
-        <div class="small muted" style="margin-bottom:14px">هل نسيت كلمة السر؟ <a href="#" style="color:var(--gold-dark);font-weight:700">اضغط هنا</a></div>
         <button class="btn btn-maroon btn-block btn-lg" type="submit">تسجيل الدخول</button>
       </form>
-
-      <!-- code login -->
-      <form data-panel-id="code" data-scope="login" class="hidden" data-stub="dashboard.html">
-        <div class="field">
-          <label for="code">كود الدخول</label>
-          <div class="control"><input id="code" name="code" type="text" inputmode="numeric" placeholder="الكود اللي وصلك"></div>
-          <div class="hint">الكود صالح 5 دقايق بس، وبعدها اطلب كود جديد.</div>
-        </div>
-        <button class="btn btn-maroon btn-block" type="submit">أكّد وادخل حسابك</button>
-        <button class="btn btn-ghost btn-block mt-8" type="button">اطلب كود تاني</button>
-      </form>
-
       <div class="divider">أو</div>
-      <button class="btn btn-blue btn-block" data-modal-open="tg-modal">Log in with Telegram</button>
-      <button class="btn btn-outline btn-block mt-8" data-modal-open="tg-modal">شوف إزاي تدخل بتيليجرام</button>
-
-      <p class="auth-alt">لا يوجد لديك حساب؟ <a href="register.html">انشئ حسابك الآن</a></p>
+      <a class="btn btn-outline btn-block" href="register.html">إنشاء حساب جديد</a>
+      <p class="auth-alt">الدخول بكود التحقق أو بتيليجرام بيتظبط من إعدادات الحساب بعد الدخول.</p>
     </div>
   </div>
 </main>
 
-<div class="modal" id="tg-modal">
-  <div class="modal-card">
-    <button class="close" data-modal-close>✕</button>
-    <h2>الدخول بتيليجرام</h2>
-    <p>افتح تيليجرام، اضغط على زر تسجيل الدخول، ووافق على الطلب. الخطوة دي اختيارية وتقدر تكمل برقم الهاتف وكلمة السر.</p>
-    <div class="ph" style="height:150px;margin-bottom:14px" data-label="فيديو الشرح"></div>
-    <button class="btn btn-maroon btn-block" data-modal-close>تمام</button>
+<footer class="site-footer">
+  <div class="container">
+    <span class="logo-ph"><span class="logo-word">د. محمود محمد ضيف</span></span>
+    <p class="mt-8">منصة د. محمود محمد ضيف — العلوم المتكاملة والأحياء والجيولوجيا للثانوية العامة</p>
+    <div class="footer-cols">
+      <div>
+        <h2>الصفوف</h2>
+        <ul>
+          <li><a href="year-1.html">الصف الأول الثانوي</a></li>
+          <li><a href="year-2.html">الصف الثاني الثانوي</a></li>
+          <li><a href="year-3.html">الصف الثالث الثانوي</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>الحساب</h2>
+        <ul>
+          <li><a href="login.html">تسجيل الدخول</a></li>
+          <li><a href="register.html">إنشاء حساب</a></li>
+          <li><a href="account.html">الحساب والمحفظة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>المنصة</h2>
+        <ul>
+          <li><a href="honor-board.html">لوحة الشرف</a></li>
+          <li><a href="store-locator.html">منافذ الشحن</a></li>
+          <li><a href="suggestions.html">المساعدة والمقترحات</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">© 2026 منصة د. محمود محمد ضيف — جميع الحقوق محفوظة</div>
   </div>
-</div>
-
+</footer>
+<script src="js/app.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
+
