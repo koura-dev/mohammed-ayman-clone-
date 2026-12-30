@@ -1178,24 +1178,34 @@ bdi{unicode-bidi:isolate}
 .hero-media-portrait img{
   width:100%;height:auto;max-width:none;object-fit:contain;
   filter:none;
-  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 17%),
-                     linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 4%),
+                     linear-gradient(0deg,transparent 0,#000 9%),
+                     linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%);
   -webkit-mask-composite:source-in;
-  mask-image:linear-gradient(180deg,transparent 0,#000 17%),
-             linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0,#000 4%),
+             linear-gradient(0deg,transparent 0,#000 9%),
+             linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%);
   mask-composite:intersect;
 }
+/* wide treatment: the artwork is a landscape band, not a portrait box */
 @media (max-width:599px){
-  /* the emblem runs off the bottom edge of the hero */
   .hero-inner{padding-block:var(--s-5) 0}
   .hero-media-portrait{margin-top:var(--s-4)}
-  .hero-media-portrait img{width:128%;margin-inline:-14%}
 }
-@media (min-width:600px) and (max-width:1023px){
-  .hero-media-portrait img{width:118%;margin-inline:-9%}
+@media (max-width:1023px){
+  /* full-bleed band: nothing is cropped, the art spans the whole screen */
+  .hero-media-portrait img{width:100vw;margin-inline:calc(50% - 50vw)}
+}
+@media (min-width:768px) and (max-width:1023px){
+  /* one column so the band can run the full width of the screen */
+  .hero-split{grid-template-columns:1fr;align-items:start}
+  .hero-split > .stagger{max-width:620px}
+  .hero-media-portrait{margin-top:var(--s-5)}
 }
 @media (min-width:1024px){
-  .hero-media-portrait img{width:116%;margin-inline:-8%}
+  /* the art column becomes the wide half of the hero, shown whole */
+  .hero-split{grid-template-columns:.88fr 1.12fr;align-items:end}
+  .hero-media-portrait img{width:100%;margin-inline:0}
 }
 /* blend the emblem into the footage instead of laying a flat navy patch on it */
 .hero-media-portrait img{mix-blend-mode:screen}
@@ -1218,4 +1228,10 @@ bdi{unicode-bidi:isolate}
 @media (max-width:599px){
   .copyright.brand-credit{gap:8px;font-size:.78rem;padding-bottom:40px}
   .brand-credit .brand-mark{height:18px}
+}
+
+/* the hero artwork is always shown whole: no side cropping at any width */
+.hero-media-portrait img{max-width:100%;object-fit:contain}
+@media (max-width:1023px){
+  .hero-media-portrait img{max-width:none}
 }
