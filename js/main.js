@@ -170,8 +170,25 @@
       entries.forEach(function (entry) {
         if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-    targets.forEach(function (el) { io.observe(el); });
+    }, { threshold: 0.01, rootMargin: '0px 0px -4% 0px' });
+    targets.forEach(function (el) {
+      io.observe(el);
+      /* anything already on screen, or above the fold, must never wait for a scroll */
+      var box = el.getBoundingClientRect();
+      if (box.top < window.innerHeight && box.bottom > 0) el.classList.add('is-visible');
+    });
+    /* safety net: a section must never sit blank because a scroll was too fast or
+       the observer missed its first frame */
+    var sweep = function () {
+      targets.forEach(function (el) {
+        if (el.classList.contains('is-visible')) return;
+        var box = el.getBoundingClientRect();
+        if (box.top < window.innerHeight * 0.9 && box.bottom > 0) el.classList.add('is-visible');
+      });
+    };
+    window.addEventListener('scroll', sweep, { passive: true });
+    window.addEventListener('pageshow', sweep);
+    setTimeout(sweep, 700);
   }
 
   /* ---------------- tabs ---------------- */

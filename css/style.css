@@ -1168,3 +1168,28 @@ bdi{unicode-bidi:isolate}
 /* two factual hero stats instead of three */
 .stats{grid-template-columns:repeat(2,1fr)}
 @media (min-width:1024px){.stats{grid-template-columns:repeat(2,minmax(0,180px))}}
+
+/* ---- hero emblem: part of the layout, not a pasted square ---- */
+.hero-media-portrait{
+  height:auto;display:block;background:none;padding:0;
+  align-self:end;margin-top:var(--s-4);
+}
+.hero-media-portrait::before{display:none}
+.hero-media-portrait img{
+  width:100%;height:auto;max-width:none;object-fit:contain;
+  filter:none;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 24%),
+                     linear-gradient(90deg,transparent 0,#000 11%,#000 89%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(180deg,transparent 0,#000 24%),
+             linear-gradient(90deg,transparent 0,#000 11%,#000 89%,transparent 100%);
+  mask-composite:intersect;
+}
+@media (max-width:599px){
+  /* the emblem runs off the bottom edge of the hero */
+  .hero-inner{padding-block:var(--s-5) 0}
+  .hero-media-portrait{margin-top:var(--s-5)}
+  .hero-media-portrait img{width:108%;margin-inline:-4%}
+}
+/* blend the emblem into the footage instead of laying a flat navy patch on it */
+.hero-media-portrait img{mix-blend-mode:screen}
