@@ -1239,6 +1239,9 @@ bdi{unicode-bidi:isolate}
 /* ---- hero: the supplied banner artwork is the hero ---- */
 .hero{background:#001c44;overflow:hidden}
 .hero-banner{position:absolute;inset:0;z-index:0}
+/* the artwork dissolves into the navy at its bottom edge so the gold wave is not cut off */
+.hero-banner::after{content:"";position:absolute;inset:auto 0 -1px 0;height:15%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,28,68,0) 0%,rgba(0,28,68,.42) 55%,rgba(0,28,68,.92) 88%,#001c44 100%);}
 .hero-banner picture,.hero-banner img{display:block;width:100%;height:100%}
 .hero-banner img{object-fit:cover;object-position:center}
 .hero-scrim{
@@ -1255,31 +1258,45 @@ bdi{unicode-bidi:isolate}
   .hero-banner img{height:auto;object-fit:fill;
     -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 7%);
     mask-image:linear-gradient(180deg,transparent 0,#000 7%);}
-  .hero-inner{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding-block:var(--s-4)}
+  .hero-inner{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding-block:var(--s-4) calc(10vw + 24px)}
   .hero-split{display:block;width:100%}
   .hero-split > .stagger{max-width:540px;margin-inline-end:auto}
 }
 .hero-titlebar{display:contents}
+.lead-short{display:none}
+/* the two facts live in their own strip under the artwork, clear of the gold wave */
+.hero-stats{background:#001c44;color:#fff;padding-block:16px 22px}
+.hero-stats .stats{margin-top:0}
 @media (max-width:767px){
-  /* phones: the portrait banner runs edge to edge, whole; the title sits on its
-     dark top band and the rest of the copy follows under the artwork */
-  .hero{position:relative}
-  .hero-banner{position:relative;height:auto;overflow:visible;
-    -webkit-mask-image:none;mask-image:none;}
-  .hero-banner img{width:100%;height:auto;object-fit:fill}
+  /* phones: one composition - the portrait artwork fills the first screen and the
+     copy sits on it: heading in the dark top band, subtitle and buttons over the
+     darker lower part. The artwork's bottom fades into the navy, no cut line. */
+  .hero{position:relative;min-height:calc(100svh - var(--header-h,67px));display:flex;flex-direction:column;overflow:hidden}
+  .hero-banner{position:absolute;inset:0;z-index:0}
+  .hero-banner img{width:100%;height:100%;object-fit:cover;object-position:center bottom}
+  .hero-banner::after{height:14%;
+    background:linear-gradient(180deg,rgba(0,28,68,0) 0%,rgba(0,28,68,.35) 45%,rgba(0,28,68,.78) 82%,rgba(0,28,68,.95) 100%)}
   .hero-scrim{
     display:block;
     background:linear-gradient(180deg,
-      rgba(0,16,40,.9) 0, rgba(0,16,40,.72) 74px, rgba(0,16,40,.3) 150px, transparent 210px);
+      rgba(0,16,40,.88) 0%, rgba(0,16,40,.60) 15%, rgba(0,16,40,.16) 33%, transparent 45%,
+      rgba(0,16,40,.14) 54%, rgba(0,16,40,.66) 71%, rgba(0,16,40,.80) 86%, rgba(0,16,40,.86) 100%);
   }
-  .hero > .container.hero-inner{position:static}
-  .hero-titlebar{
-    display:block;position:absolute;top:0;inset-inline:0;z-index:3;
-    padding:calc(var(--s-5) + 6px) var(--s-5) 0;
-  }
-  .hero-titlebar h1{font-size:clamp(1.5rem,6.6vw,1.9rem);margin-bottom:0}
-  .hero-titlebar .hero-pill{margin-bottom:10px}
-  .hero-inner{padding-block:var(--s-5) var(--s-6)}
+  .hero-inner{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;padding-block:14px 16px}
+  .hero-inner > .hero-split{order:1;flex:1;display:flex;flex-direction:column;align-items:stretch}
+  .hero-inner > .offline-banner{order:2;margin-top:8px}
+  .hero-split > .stagger{flex:1;display:flex;flex-direction:column;width:100%;max-width:none}
+  .hero-titlebar{display:block;position:static;padding:0;margin-bottom:auto}
+  .hero-titlebar h1{font-size:clamp(1.5rem,6.4vw,1.9rem);margin-bottom:0}
+  .hero-titlebar .hero-pill{margin-bottom:6px}
+  .hero .lead{font-size:.95rem;line-height:1.65;margin-bottom:12px;
+    background:rgba(2,20,44,.60);border:1px solid rgba(255,255,255,.10);border-radius:14px;
+    padding:10px 14px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .hero .lead .lead-full{display:none}
+  .hero .lead .lead-short{display:inline}
+  .hero-ctas{flex-direction:column;align-items:stretch;gap:8px}
+  .hero-ctas .btn{width:100%;justify-content:center}
+  .hero-stats .stat b{font-size:2rem;line-height:1}
 }
 @media (min-width:768px) and (max-width:1023px){
   /* tablets: the landscape banner as a wide band above the copy */
