@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة الإدارة | منصة د. محمود محمد ضيف</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Tajawal:wght@400;500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .admin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px}
+  .admin-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--white)}
+  .admin-table{width:100%;border-collapse:collapse;font-family:var(--font-ui);font-size:13px;min-width:560px}
+  .admin-table th,.admin-table td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line)}
+  .admin-table th{background:var(--cream);color:var(--maroon);font-weight:700}
+  .admin-table tr:last-child td{border-bottom:0}
+  .admin-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .admin-code-box{background:var(--cream-gold);border:1px dashed var(--gold);border-radius:var(--radius-sm);padding:12px;font-family:monospace;direction:ltr;text-align:center;line-height:1.9;margin-top:12px}
+  .admin-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .btn-danger{background:#B91C1C;color:#fff;border:0}
+  .btn-danger:hover{background:#991B1B}
+  .admin-badge-used{background:#FEE2E2;color:#991B1B;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700}
+  .admin-badge-ok{background:var(--green-bg);color:var(--green);padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="container">
+    <a class="brand" href="index.html"><span class="logo-ph">د. محمود محمد ضيف</span></a>
+    <span class="title">لوحة تحكم الإدارة</span>
+    <div class="header-actions" style="margin-inline-start:auto">
+      <a class="btn btn-outline btn-sm" href="index.html">عرض الموقع</a>
+      <button id="admin-logout-btn" class="btn btn-maroon btn-sm hidden" type="button">تسجيل الخروج</button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= admin login gate ================= -->
+<main id="admin-login-view" class="auth-wrap">
+  <div class="container">
+    <form id="admin-login-form" class="auth-card">
+      <span class="logo-ph">د. محمود محمد ضيف</span>
+      <h1>دخول لوحة الإدارة</h1>
+      <p class="sub">سجّل الدخول بحساب الأدمن لإدارة الكورسات، روابط الفيديوهات الخارجية، أكواد الشحن، والطلاب.</p>
+      <div class="field">
+        <label for="admin-phone">رقم الهاتف</label>
+        <div class="control"><input id="admin-phone" name="phone" type="tel" placeholder="01000000000" required></div>
+      </div>
+      <div class="field">
+        <label for="admin-pass">كلمة السر</label>
+        <div class="control"><input id="admin-pass" name="password" type="password" placeholder="••••••••" required></div>
+      </div>
+      <button class="btn btn-maroon btn-block btn-lg" type="submit">دخول لوحة الإدارة</button>
+      <p id="admin-login-err" class="small hidden" style="color:#B91C1C;margin-top:10px;text-align:center"></p>
+    </form>
+  </div>
+</main>
+
+<!-- ================= admin dashboard ================= -->
+<main id="admin-app-view" class="section hidden" style="padding-top:24px">
+  <div class="container">
+    <div class="admin-toolbar">
+      <div>
+        <h1 style="font-size:22px;color:var(--maroon)">مرحباً، <span id="admin-name">د. محمود محمد ضيف</span></h1>
+        <p class="small muted">كل البيانات محفوظة على السيرفر، والفيديوهات تُربط من منصات الاستضافة الخارجية (Bunny / Vimeo / YouTube).</p>
+      </div>
+      <button id="admin-refresh-btn" class="btn btn-outline btn-sm" type="button">تحديث البيانات</button>
+    </div>
+
+    <div class="admin-stats">
+      <div class="stat-card"><span>عدد الطلاب</span><b id="stat-users">0</b></div>
+      <div class="stat-card"><span>الكورسات</span><b id="stat-courses">0</b></div>
+      <div class="stat-card"><span>الاشتراكات</span><b id="stat-enrollments">0</b></div>
+      <div class="stat-card"><span>أكواد شحن متاحة</span><b id="stat-cards">0</b></div>
+      <div class="stat-card"><span>المقترحات والرسائل</span><b id="stat-suggestions">0</b></div>
+    </div>
+
+    <div class="tabbar" data-admin-tabs>
+      <button class="chip is-active" data-tab="courses" type="button">الكورسات والفيديوهات</button>
+      <button class="chip" data-tab="cards" type="button">أكواد الشحن</button>
+      <button class="chip" data-tab="users" type="button">الطلاب</button>
+      <button class="chip" data-tab="suggestions" type="button">المقترحات</button>
+      <button class="chip" data-tab="extras" type="button">لوحة الشرف والمنافذ</button>
+    </div>
+
+    <!-- courses & external video lessons -->
+    <section data-tab-panel="courses" class="mt-16">
+      <div class="card">
+        <h2 style="font-size:17px;color:var(--maroon);margin-bottom:12px">إضافة كورس جديد</h2>
+        <form id="add-course-form">
+          <div class="admin-form-grid">
+            <div class="field">
+              <label>عنوان الكورس</label>
+              <div class="control"><input name="title" required placeholder="مثال: مراجعة الباب الأول"></div>
+            </div>
+            <div class="field">
+              <label>المادة</label>
+              <div class="control">
+                <select name="subject">
+                  <option value="علوم متكاملة">علوم متكاملة</option>
+                  <option value="أحياء" selected>أحياء</option>
+                  <option value="جيولوجيا">جيولوجيا</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label>الصف الدراسي</label>
+              <div class="control">
+                <select name="grade">
+                  <option value="1">الصف الأول الثانوي</option>
+                  <option value="2">الصف الثاني الثانوي</option>
+                  <option value="3" selected>الصف الثالث الثانوي</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label>السعر (ج.م)</label>
+              <div class="control"><input name="price" type="number" min="0" value="250" required></div>
+            </div>
+            <div class="field">
+              <label>السعر قبل الخصم (اختياري)</label>
+              <div class="control"><input name="old_price" type="number" min="0" placeholder="350"></div>
+            </div>
+            <div class="field">
+              <label>التصنيف</label>
+              <div class="control">
+                <select name="category">
+                  <option value="term">ترم كامل</option>
+                  <option value="bio">أحياء</option>
+                  <option value="geo">جيولوجيا</option>
+                  <option value="camp">معسكر / مراجعة</option>
+                  <option value="single">محاضرة منفردة</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label>وصف الكورس</label>
+            <div class="control"><textarea name="description" rows="2" placeholder="وصف مختصر لمحتوى الكورس"></textarea></div>
+          </div>
+          <button class="btn btn-gold" type="submit">حفظ الكورس</button>
+        </form>
+      </div>
+
+      <div class="card mt-16">
+        <h2 style="font-size:17px;color:var(--maroon);margin-bottom:12px">إضافة محاضرة (رابط فيديو خارجي)</h2>
+        <form id="add-lesson-form">
+          <div class="admin-form-grid">
+            <div class="field">
+              <label>الكورس</label>
+              <div class="control"><select id="lesson-course-select" name="course_id" required></select></div>
+            </div>
+            <div class="field">
+              <label>عنوان المحاضرة</label>
+              <div class="control"><input name="title" required placeholder="مثال: المحاضرة الأولى — الدعامة في النبات"></div>
+            </div>
+            <div class="field">
+              <label>منصة الاستضافة</label>
+              <div class="control">
+                <select name="video_provider">
+                  <option value="bunny">Bunny Stream</option>
+                  <option value="vimeo">Vimeo</option>
+                  <option value="youtube">YouTube (غير مدرج)</option>
+                  <option value="cloudflare">Cloudflare Stream</option>
+                  <option value="external">رابط خارجي آخر</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label>رابط الفيديو (https://)</label>
+              <div class="control"><input name="video_url" type="url" placeholder="https://iframe.mediadelivery.net/embed/..."></div>
+            </div>
+            <div class="field">
+              <label>أو معرف الفيديو (ID)</label>
+              <div class="control"><input name="video_id" placeholder="اختياري لـ YouTube / Vimeo"></div>
+            </div>
+            <div class="field">
+              <label>المدة (دقيقة)</label>
+              <div class="control"><input name="duration_minutes" type="number" min="0" value="45"></div>
+            </div>
+          </div>
+          <button class="btn btn-maroon" type="submit">إضافة المحاضرة</button>
+        </form>
+      </div>
+
+      <div class="card mt-16">
+        <h2 style="font-size:17px;color:var(--maroon);margin-bottom:12px">الكورسات الحالية</h2>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>الكورس</th>
+                <th>المادة</th>
+                <th>الصف</th>
+                <th>السعر</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="courses-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- recharge cards -->
+    <section data-tab-panel="cards" class="mt-16 hidden">
+      <div class="card">
+        <h2 style="font-size:17px;color:var(--maroon);margin-bottom:12px">توليد أكواد شحن جديدة</h2>
+        <form id="add-cards-form">
+          <div class="admin-form-grid">
+            <div class="field">
+              <label>قيمة الكارت (ج.م)</label>
+              <div class="control"><input name="amount" type="number" min="1" value="300" required></div>
+            </div>
+            <div class="field">
+              <label>عدد الكروت (حتى 50)</label>
+              <div class="control"><input name="count" type="number" min="1" max="50" value="5" required></div>
+            </div>
+          </div>
+          <button class="btn btn-gold" type="submit">توليد الأكواد</button>
+        </form>
+        <div id="generated-codes-box" class="admin-code-box hidden"></div>
+      </div>
+
+      <div class="card mt-16">
+        <h2 style="font-size:17px;color:var(--maroon);margin-bottom:12px">سجل أكواد الشحن</h2>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>الكود</th>
+                <th>القيمة</th>
+                <th>الحالة</th>
+                <th>تاريخ الإنشاء</th>
+              </tr>
+            </thead>
+            <tbody id="cards-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- students -->
+    <section data-tab-panel="users" class="mt-16 hidden">
+      <div class="card">
+        <h2 style="font-size:17px;color:var(--maroon);margin-bottom:12px">المستخدمون والطلاب المسجلون</h2>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>الاسم</th>
+                <th>الهاتف</th>
+                <th>الصف</th>
+                <th>الرصيد</th>
+                <th>النقاط</th>
+                <th>الصلاحية</th>
+              </tr>
+            </thead>
+            <tbody id="users-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- suggestions -->
+    <section data-tab-panel="suggestions" class="mt-16 hidden">
+      <div class="card">
+        <h2 style="font-size:17px;color:var(--maroon);margin-bottom:12px">رسائل ومقترحات الطلاب</h2>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>الاسم</th>
+                <th>الهاتف</th>
+                <th>النوع</th>
+                <th>الرسالة</th>
+                <th>التاريخ</th>
+              </tr>
+            </thead>
+            <tbody id="suggestions-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- honor board & stores -->
+    <section data-tab-panel="extras" class="mt-16 hidden">
+      <div class="grid-2" style="align-items:start">
+        <div class="card">
+          <h2 style="font-size:17px;color:var(--maroon);margin-bottom:12px">إضافة طالب للوحة الشرف</h2>
+          <form id="add-honor-form">
+            <div class="field"><label>اسم الطالب</label><div class="control"><input name="student_name" required></div></div>
+            <div class="field"><label>الصف</label><div class="control"><select name="grade"><option value="1">الأول الثانوي</option><option value="2">الثاني الثانوي</option><option value="3" selected>الثالث الثانوي</option></select></div></div>
+            <div class="field"><label>الفئة</label><div class="control"><select name="category"><option value="diamond">الماسي</option><option value="gold" selected>الذهبي</option><option value="silver">الفضي</option></select></div></div>
+            <div class="field"><label>الدرجة / المجموع</label><div class="control"><input name="score" placeholder="مثال: 60/60"></div></div>
+            <button class="btn btn-gold btn-block" type="submit">إضافة للوحة الشرف</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 style="font-size:17px;color:var(--maroon);margin-bottom:12px">إضافة منفذ بيع كروت</h2>
+          <form id="add-store-form">
+            <div class="field"><label>اسم المكتبة / المنفذ</label><div class="control"><input name="name" required></div></div>
+            <div class="field"><label>المحافظة</label><div class="control"><input name="governorate"></div></div>
+            <div class="field"><label>المدينة</label><div class="control"><input name="city"></div></div>
+            <div class="field"><label>العنوان</label><div class="control"><input name="address"></div></div>
+            <div class="field"><label>رقم الهاتف</label><div class="control"><input name="phone" type="tel"></div></div>
+            <button class="btn btn-maroon btn-block" type="submit">إضافة المنفذ</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="js/main.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

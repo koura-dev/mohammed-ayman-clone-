@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>لوحة الشرف | منصة د. محمود محمد</title>
+<title>لوحة الشرف | منصة د. محمود محمد ضيف</title>
+<link rel="icon" type="image/png" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Tajawal:wght@400;500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,9 +15,9 @@
 <header class="site-header">
   <div class="container">
     <button class="icon-btn" data-drawer-open aria-label="القائمة">
-      <svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 8h18a1 1 0 0 0 0-2H3a1 1 0 0 0 0 2m18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2m0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
-    <a class="brand" href="index.html"><span class="logo-ph"><img src="assets/logo.png" alt="لوجو منصة د. محمود محمد" width="45" height="50"></span></a>
+    <a class="brand" href="index.html"><span class="logo-ph">د. محمود محمد ضيف</span></a>
     <nav class="nav-links">
       <a href="index.html">الرئيسية</a>
       <a href="year-3.html">الكورسات</a>
@@ -32,38 +33,32 @@
 
 <div class="drawer" id="drawer">
   <div class="drawer-panel">
-    <div class="drawer-head"><span class="logo-ph"><img src="assets/logo.png" alt="لوجو منصة د. محمود محمد" width="45" height="50"></span><button class="icon-btn" data-drawer-close aria-label="إغلاق"><svg viewBox="0 0 256 256"><path fill="currentColor" d="M205.66 194.34a8 8 0 0 1-11.32 11.32L128 139.31l-66.34 66.35a8 8 0 0 1-11.32-11.32L116.69 128L50.34 61.66a8 8 0 0 1 11.32-11.32L128 116.69l66.34-66.35a8 8 0 0 1 11.32 11.32L139.31 128Z"/></svg></button></div>
-    <a href="index.html">الرئيسية</a>
-    <a href="year-1.html">الصف الأول الثانوي</a>
-    <a href="year-2.html">الصف الثاني الثانوي</a>
-    <a href="year-3.html">الصف الثالث الثانوي</a>
-    <a href="honor-board.html">لوحة الشرف</a>
-    <a href="store-locator.html">منافذ شحن الكروت</a>
+    <div class="drawer-head"><span class="logo-ph">د. محمود محمد ضيف</span><button class="icon-btn" data-drawer-close aria-label="إغلاق">✕</button></div>
+    <a href="index.html">الرئيسية <span>‹</span></a>
+    <a href="courses.html">الكورسات <span>‹</span></a>
+    <a href="honor-board.html">لوحة الشرف <span>‹</span></a>
+    <a href="store-locator.html">منافذ الشحن <span>‹</span></a>
   </div>
 </div>
 
 <section class="honor-wrap">
   <div class="container" style="padding-bottom:26px">
     <div class="honor-head">
-      <span class="eyebrow" style="color:#D8AA37">لوحة الشرف</span>
-      <h2>أوائل الأسبوع</h2>
-      <p>كمّل يا صديقي — اللوحة بتتجدد كل فترة</p>
-
+      <span class="eyebrow" style="color:var(--gold-light);background:rgba(226,183,75,.16)">لوحة الشرف</span>
+      <h2>قائمة المتفوقين</h2>
       <div class="medal-tabs" data-tabs="year">
-        <button class="chip is-active" data-panel="y1">أولى ثانوي</button>
-        <button class="chip" data-panel="y2">تانية ثانوي</button>
-        <button class="chip" data-panel="y3">تالتة ثانوي</button>
+        <button class="chip is-active" data-panel="y1">الأول الثانوي</button>
+        <button class="chip" data-panel="y2">الثاني الثانوي</button>
+        <button class="chip" data-panel="y3">الثالث الثانوي</button>
       </div>
-
       <div class="medal-tabs" data-tabs="cat">
-        <button class="chip is-active" data-panel="diamond">ماسي</button>
-        <button class="chip" data-panel="gold">ذهبي</button>
-        <button class="chip" data-panel="silver">فضي</button>
+        <button class="chip is-active" data-panel="diamond">الماسي</button>
+        <button class="chip" data-panel="gold">الذهبي</button>
+        <button class="chip" data-panel="silver">الفضي</button>
       </div>
-
       <div class="field" style="max-width:420px;margin:0 auto 10px">
         <div class="control">
-          <input id="search" data-filter-input=".medal-card" placeholder="ابحث بالاسم أو المدرسة" style="border-bottom-color:rgba(255,255,255,.4);color:#fff">
+          <input id="search" data-filter-input=".medal-card" placeholder="بحث...">
         </div>
       </div>
     </div>
@@ -72,110 +67,20 @@
 
 <section class="section section-tint">
   <div class="container">
-    <h2 class="section-title">ماسي — 10 زملاء</h2>
-    <div class="course-grid">
-      <article class="medal-card" style="flex:none">
-        <div class="ph avatar" data-label="صورة"></div>
-        <div class="tag">زميل الغد</div>
-        <div class="name">مريم أشرف سليم</div>
-      </article>
-      <article class="medal-card" style="flex:none">
-        <div class="ph avatar" data-label="صورة"></div>
-        <div class="tag">زميل الغد</div>
-        <div class="name">سلمى مصطفى عبد الله</div>
-      </article>
-      <article class="medal-card" style="flex:none">
-        <div class="ph avatar" data-label="صورة"></div>
-        <div class="tag">زميل الغد</div>
-        <div class="name">عمر فرج عبد الحميد</div>
-      </article>
-      <article class="medal-card" style="flex:none">
-        <div class="ph avatar" data-label="صورة"></div>
-        <div class="tag">زميل الغد</div>
-        <div class="name">داليا سامي عبد الرحمن</div>
-      </article>
-      <article class="medal-card" style="flex:none">
-        <div class="ph avatar" data-label="صورة"></div>
-        <div class="tag">زميل الغد</div>
-        <div class="name">يوسف زكريا صابر</div>
-      </article>
-      <article class="medal-card" style="flex:none">
-        <div class="ph avatar" data-label="صورة"></div>
-        <div class="tag">زميل الغد</div>
-        <div class="name">علياء السيد فتحي</div>
-      </article>
+    <div class="card empty" data-honor-container>
+      <div class="ph" data-label=""></div>
+      لا توجد بيانات لعرضها حالياً.
     </div>
-
-    <h2 class="section-title mt-24">ذهبي — 10 زملاء</h2>
-    <div class="course-grid">
-      <article class="medal-card" style="flex:none">
-        <div class="ph avatar" data-label="صورة"></div>
-        <div class="tag">زميل الغد</div>
-        <div class="name">جنى محمود صبري</div>
-      </article>
-      <article class="medal-card" style="flex:none">
-        <div class="ph avatar" data-label="صورة"></div>
-        <div class="tag">زميل الغد</div>
-        <div class="name">سما إيهاب منصور</div>
-      </article>
-      <article class="medal-card" style="flex:none">
-        <div class="ph avatar" data-label="صورة"></div>
-        <div class="tag">زميل الغد</div>
-        <div class="name">أحمد محمد شوقي</div>
-      </article>
-      <article class="medal-card" style="flex:none">
-        <div class="ph avatar" data-label="صورة"></div>
-        <div class="tag">زميل الغد</div>
-        <div class="name">ملك إبراهيم سعد</div>
-      </article>
-    </div>
-
-    <h2 class="section-title mt-24">فضي — 10 زملاء</h2>
-    <div class="course-grid">
-      <article class="medal-card" style="flex:none">
-        <div class="ph avatar" data-label="صورة"></div>
-        <div class="tag">زميل الغد</div>
-        <div class="name">يوسف زكريا صابر</div>
-      </article>
-      <article class="medal-card" style="flex:none">
-        <div class="ph avatar" data-label="صورة"></div>
-        <div class="tag">زميل الغد</div>
-        <div class="name">علياء السيد فتحي</div>
-      </article>
-      <article class="medal-card" style="flex:none">
-        <div class="ph avatar" data-label="صورة"></div>
-        <div class="tag">زميل الغد</div>
-        <div class="name">نرمين سعيد فؤاد</div>
-      </article>
-      <article class="medal-card" style="flex:none">
-        <div class="ph avatar" data-label="صورة"></div>
-        <div class="tag">زميل الغد</div>
-        <div class="name">معاذ مصطفى راضي</div>
-      </article>
-    </div>
-
-    <p class="center small muted mt-24">اللوحة بتتجدد كل فترة، ذاكر وكمّل امتحاناتك وخلّي الكارنيه الجاي باسمك.</p>
   </div>
 </section>
 
 <footer class="site-footer">
   <div class="container">
-    <span class="logo-ph"><img src="assets/logo.png" alt="لوجو منصة د. محمود محمد" width="45" height="50"></span>
-    <p class="small muted mt-8">جميع الحقوق محفوظة © 2026</p>
-    <div class="footer-cols">
-      <div><h4>الصفحات</h4><ul>
-        <li><a href="index.html">الرئيسية</a></li>
-        <li><a href="login.html">تسجيل الدخول</a></li>
-        <li><a href="register.html">إنشاء حساب جديد</a></li>
-      </ul></div>
-      <div><h4>السوشيال ميديا</h4><ul>
-        <li><a href="#">فيسبوك</a></li><li><a href="#">انستجرام</a></li><li><a href="#">يوتيوب</a></li>
-      </ul></div>
-      <div><h4>تواصل مع دعم دكتور محمود محمد</h4><ul><li><a href="#">المساعدة</a></li></ul></div>
-    </div>
+    <span class="logo-ph">د. محمود محمد ضيف</span>
+    <p class="small muted mt-8">منصة الدكتور محمود محمد ضيف — أستاذ العلوم المتكاملة والأحياء والجيولوجيا</p>
+    <div class="copyright">© 2026 منصة د. محمود محمد ضيف — جميع الحقوق محفوظة</div>
   </div>
 </footer>
-
 <script src="js/main.js"></script>
 </body>
 </html>

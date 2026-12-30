@@ -1,0 +1,16 @@
+{
+  "name": "dr-mahmoud-deif-platform",
+  "version": "1.0.0",
+  "description": "Backend API and SQLite database for Dr. Mahmoud Mohamed Deif educational platform",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "seed": "node server/seed.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
