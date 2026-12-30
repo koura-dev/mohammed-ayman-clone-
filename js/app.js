@@ -875,7 +875,7 @@
     function start() {
       if (started) return;
       started = true;
-      import('https://unpkg.com/three@0.160.0/build/three.module.js').then(function (THREE) {
+      import('./vendor/three.module.min.js').then(function (THREE) {
         var w = host.clientWidth, h = host.clientHeight;
         var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));

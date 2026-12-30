@@ -1133,3 +1133,11 @@ bdi{unicode-bidi:isolate}
 .field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{
   outline:2px solid var(--brand);outline-offset:1px;
 }
+
+/* empty states that sit on the night bands (honour board, dark sections) */
+.honor-wrap .empty,.section-night .empty{
+  background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);
+  color:var(--on-night-muted);
+}
+.honor-wrap .empty b,.section-night .empty b{color:#fff}
+.footer-cols h2{font-family:var(--font-body);font-size:.875rem;font-weight:700;color:#fff;margin-bottom:var(--s-3)}
