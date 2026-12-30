@@ -40,7 +40,7 @@
       if (el.dataset.upgraded) return;
       var img = document.createElement('img');
       img.className = 'site-logo-img';
-      img.src = 'logo.png';
+      img.src = el.closest('.site-header') ? 'logo-header.png' : 'logo.png';
       img.alt = 'شعار منصة د. محمود محمد ضيف';
       img.width = 38; img.height = 38;
       img.decoding = 'async';

@@ -1141,3 +1141,26 @@ bdi{unicode-bidi:isolate}
 }
 .honor-wrap .empty b,.section-night .empty b{color:#fff}
 .footer-cols h2{font-family:var(--font-body);font-size:.875rem;font-weight:700;color:#fff;margin-bottom:var(--s-3)}
+
+/* ---- phone pass: compact offline strip, readable header lockup, lighter hero wash ---- */
+.offline-banner{padding:7px 12px;margin:8px 0;font-size:.8125rem;line-height:1.4;border-radius:10px;gap:10px}
+.offline-banner button{font-size:.8125rem}
+
+@media (max-width:599px){
+  /* header: badge + short wordmark, both crisp at header size */
+  .logo-word{display:inline;font-size:.8125rem;line-height:1.2;max-width:9.5rem;white-space:normal}
+  .site-header .site-logo-img{height:42px;width:42px;border-radius:11px;object-fit:contain;background:#fff}
+  .site-header .container{gap:8px;padding-inline:12px}
+  .site-header .header-actions .btn-gold{padding-inline:10px;font-size:.75rem}
+  .site-header .header-actions .btn-outline{display:none}
+
+  /* hero: let the footage read instead of washing it out */
+  .hero-bg-video{opacity:.72}
+  .hero-video-overlay{
+    background:
+      linear-gradient(180deg,rgba(8,28,41,.55) 0%,rgba(8,28,41,.34) 42%,rgba(8,28,41,.9) 100%),
+      radial-gradient(120% 90% at 85% 10%,rgba(14,116,144,.26),transparent 60%);
+  }
+  .hero-inner{padding-block:var(--s-5) var(--s-6)}
+  .hero{min-height:0}
+}

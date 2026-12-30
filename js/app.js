@@ -275,6 +275,8 @@
     return (Number.isInteger(n) ? n : n.toFixed(2)) + ' ج.م';
   }
   function skel(box, rows) {
+    /* keep the container's height while it is empty so the page does not jump */
+    if (!box.style.minHeight && box.offsetHeight) box.style.minHeight = box.offsetHeight + 'px';
     box.innerHTML = '';
     box.classList.remove('empty');
     for (var i = 0; i < (rows || 3); i++) {
@@ -283,6 +285,7 @@
     }
   }
   function empty(box, title, hint, action) {
+    box.style.minHeight = '';
     box.innerHTML = '';
     box.classList.add('empty');
     if (title) box.appendChild(el('b', null, title));
@@ -303,7 +306,7 @@
     var host = main.querySelector('.container') || main;
     var b = el('div', 'offline-banner');
     b.setAttribute('role', 'status');
-    b.appendChild(el('span', null, 'السيرفر غير متصل: الصفحة شغالة كنسخة ستاتيك، والبيانات الحقيقية (الكورسات، المحفظة، النقاط) تظهر لما سيرفر Node يكون شغال على نفس العنوان.'));
+    b.appendChild(el('span', null, 'السيرفر غير متصل — نسخة ستاتيك بدون بيانات'));
     var x = el('button', null, 'إخفاء');
     x.type = 'button';
     x.addEventListener('click', function () { b.remove(); });
