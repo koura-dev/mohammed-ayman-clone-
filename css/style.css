@@ -1128,3 +1128,8 @@ bdi{unicode-bidi:isolate}
 @media (min-width:1024px){
   .admin-form-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+/* keyboard focus stays visible on fields, not only on their shadow ring */
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{
+  outline:2px solid var(--brand);outline-offset:1px;
+}
