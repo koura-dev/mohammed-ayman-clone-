@@ -1,5 +1,5 @@
 /* ==========================================================================
-   منصة د. محمد أيمن — static front-end clone
+   منصة د. محمود محمد — static front-end clone
    Design tokens sampled from the live site, all imagery replaced with
    neutral placeholders. RTL-first, mobile-first, responsive to desktop.
    ========================================================================== */
@@ -74,12 +74,11 @@ p{margin:0}
 }
 .ph-round{border-radius:50%}
 .ph-round::after{content:"";border:0;background:transparent;padding:0}
-.logo-ph{
-  display:inline-flex;align-items:center;justify-content:center;
-  font-family:var(--font-display);font-weight:800;color:var(--gold);
-  border:1px dashed var(--gold);border-radius:10px;padding:2px 10px;
-  background:rgba(200,149,42,.08);font-size:14px;
-}
+.logo-ph{display:inline-flex;align-items:center;justify-content:center}
+.logo-ph img{height:44px;width:auto;display:block}
+.drawer-head .logo-ph img{height:34px}
+.site-footer .logo-ph img{height:64px}
+.auth-card .logo-ph img{height:76px}
 
 /* ---------- buttons ---------- */
 .btn{
@@ -143,7 +142,8 @@ p{margin:0}
   position:absolute;inset-block:0;inset-inline-start:0;width:82%;max-width:320px;
   background:#fff;padding:18px;overflow:auto;
 }
-.drawer-panel a{display:block;padding:12px 6px;border-bottom:1px solid var(--line);font-family:var(--font-ui)}
+.drawer-panel a{display:flex;align-items:center;gap:10px;padding:12px 6px;border-bottom:1px solid var(--line);font-family:var(--font-ui)}
+.drawer-panel a svg{width:18px;height:18px;flex:none;color:var(--gold-dark)}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 
 /* ---------- hero ---------- */
@@ -161,12 +161,11 @@ p{margin:0}
 .hero h1{font-size:24px;font-weight:800;margin-bottom:10px}
 .hero .lead{font-size:14px;color:rgba(255,255,255,.92);max-width:640px;margin:0 auto 18px;font-family:var(--font-head)}
 .hero-media{
-  position:relative;margin:18px auto 0;height:190px;border-radius:18px;overflow:hidden;
-  background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04));
-  border:1px dashed rgba(255,255,255,.35);
-  display:flex;align-items:center;justify-content:center;
-  font-family:var(--font-ui);font-size:12px;color:rgba(255,255,255,.8);
+  position:relative;margin:20px auto 0;width:min(250px,68vw);aspect-ratio:3/4;
+  border-radius:22px;overflow:hidden;background:#fff;
+  border:3px solid rgba(216,170,55,.9);box-shadow:0 18px 40px rgba(0,0,0,.38);
 }
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
 .stat{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 6px}
 .stat b{display:block;font-family:var(--font-head);font-size:19px;color:var(--gold-light)}
@@ -191,7 +190,9 @@ p{margin:0}
 }
 .year-card h3{font-size:16px}
 .year-card p{font-family:var(--font-ui);font-size:12px;color:var(--muted)}
-.year-card .arrow{margin-inline-start:auto;color:var(--gold)}
+.year-card .arrow{margin-inline-start:auto;color:var(--gold);display:inline-flex}
+.chev{display:inline-flex;color:var(--gold)}
+.year-card .arrow svg,.side-list .chev svg{width:16px;height:16px}
 
 /* ---------- course cards ---------- */
 .course-grid{display:grid;gap:16px}
@@ -225,7 +226,8 @@ p{margin:0}
 /* features */
 .feature{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);
   border-radius:var(--radius);padding:14px;margin-bottom:12px}
-.feature .ico{width:56px;height:56px;flex:none;border-radius:14px}
+.feature .ico{width:56px;height:56px;flex:none;border-radius:14px;display:grid;place-items:center;background:rgba(200,149,42,.10)}
+.feature .ico img{width:52px;height:52px;object-fit:contain}
 .feature h3{font-size:15px;margin-bottom:4px}
 .feature p{font-family:var(--font-ui);font-size:12.5px;color:var(--muted)}
 
@@ -280,7 +282,8 @@ p{margin:0}
 /* floating helpers */
 .floating-bar{position:fixed;inset-block-end:0;inset-inline:0;z-index:30;display:flex;justify-content:space-between;
   padding:10px 14px;pointer-events:none}
-.floating-bar .fab{
+.floating-bar .fab svg{width:20px;height:20px}
+.fab{
   pointer-events:auto;width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--line);
   box-shadow:var(--shadow);display:grid;place-items:center;color:var(--maroon);font-size:16px;
 }
@@ -382,7 +385,7 @@ tbody tr:last-child td{border-bottom:0}
 .modal{position:fixed;inset:0;z-index:70;background:rgba(17,24,39,.5);display:none;align-items:center;justify-content:center;padding:18px}
 .modal.is-open{display:flex}
 .modal-card{background:#fff;border-radius:var(--radius-lg);max-width:420px;width:100%;padding:22px;position:relative}
-.modal-card .close{position:absolute;inset-block-start:10px;inset-inline-end:10px;border:0;background:none;font-size:18px;color:var(--muted)}
+.modal-card .close{position:absolute;inset-block-start:10px;inset-inline-end:10px;border:0;background:none;font-size:18px;color:var(--muted);display:inline-flex}
 .modal-card h2{font-size:18px;margin-bottom:8px}
 .modal-card p{font-family:var(--font-ui);font-size:13px;color:var(--muted);margin-bottom:14px}
 
@@ -402,7 +405,7 @@ tbody tr:last-child td{border-bottom:0}
   .hero-inner{padding:56px 0 48px}
   .hero h1{font-size:34px}
   .hero .lead{font-size:17px}
-  .hero-media{height:320px}
+  .hero-media{width:290px}
   .stats{grid-template-columns:repeat(3,minmax(0,200px));justify-content:center}
   .section{padding:52px 0}
   .section-title{font-size:26px}
@@ -426,7 +429,7 @@ tbody tr:last-child td{border-bottom:0}
 @media (min-width:1024px){
   .course-grid{grid-template-columns:repeat(3,1fr)}
   .hero h1{font-size:40px}
-  .hero-media{height:400px}
+  .hero-media{width:330px}
   .carousel-track>*{flex:0 0 32%}
   .medal-card{flex:0 0 19%}
   .container{padding-inline:24px}

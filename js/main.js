@@ -1,4 +1,4 @@
-/* منصة د. محمد أيمن — clone interactions
+/* منصة د. محمود محمد — clone interactions
    Plain JS, no build step. Every behaviour here is presentational only:
    nothing talks to a server, every form is a no-op stub. */
 (function () {
