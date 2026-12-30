@@ -4,83 +4,90 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>لوحة الشرف | منصة د. محمود محمد ضيف</title>
+<meta name="description" content="قائمة المتفوقين في منصة الدكتور محمود محمد ضيف حسب الصف والمستوى.">
+<meta name="theme-color" content="#081C29">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Tajawal:wght@400;500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Tajawal:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
+<a class="skip-link" href="#main">تخطي إلى المحتوى</a>
 <header class="site-header">
   <div class="container">
-    <button class="icon-btn" data-drawer-open aria-label="القائمة">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-    </button>
-    <a class="brand" href="index.html"><span class="logo-ph">د. محمود محمد ضيف</span></a>
-    <nav class="nav-links">
-      <a href="index.html">الرئيسية</a>
-      <a href="year-3.html">الكورسات</a>
-      <a href="honor-board.html">لوحة الشرف</a>
-      <a href="store-locator.html">منافذ الشحن</a>
-    </nav>
+    <button class="icon-btn" data-drawer-open aria-label="القائمة" aria-controls="drawer" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <a class="brand" href="index.html"><span class="logo-ph"><span class="logo-word">د. محمود محمد ضيف</span></span></a>
+    <nav class="nav-links" aria-label="التنقل الرئيسي"><a href="index.html">الرئيسية</a><a href="year-3.html">الكورسات</a><a href="honor-board.html">لوحة الشرف</a><a href="store-locator.html">منافذ الشحن</a></nav>
     <div class="header-actions">
-      <a class="btn btn-outline btn-sm" href="login.html">تسجيل الدخول</a>
+      <a class="btn btn-outline btn-sm" href="login.html">دخول</a>
       <a class="btn btn-gold btn-sm" href="register.html">حساب جديد</a>
     </div>
   </div>
 </header>
-
-<div class="drawer" id="drawer">
-  <div class="drawer-panel">
-    <div class="drawer-head"><span class="logo-ph">د. محمود محمد ضيف</span><button class="icon-btn" data-drawer-close aria-label="إغلاق">✕</button></div>
-    <a href="index.html">الرئيسية <span>‹</span></a>
-    <a href="courses.html">الكورسات <span>‹</span></a>
-    <a href="honor-board.html">لوحة الشرف <span>‹</span></a>
-    <a href="store-locator.html">منافذ الشحن <span>‹</span></a>
+<div class="drawer" id="drawer" inert>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="القائمة">
+    <div class="drawer-head"><span class="logo-ph"><span class="logo-word">د. محمود محمد ضيف</span></span><button class="icon-btn" data-drawer-close aria-label="إغلاق">✕</button></div>
+    <a href="index.html">الرئيسية <span aria-hidden="true">‹</span></a><a href="year-3.html">الكورسات <span aria-hidden="true">‹</span></a><a href="honor-board.html">لوحة الشرف <span aria-hidden="true">‹</span></a><a href="store-locator.html">منافذ الشحن <span aria-hidden="true">‹</span></a><a href="login.html">تسجيل الدخول <span aria-hidden="true">‹</span></a><a href="register.html">إنشاء حساب <span aria-hidden="true">‹</span></a>
   </div>
 </div>
 
-<section class="honor-wrap">
-  <div class="container" style="padding-bottom:26px">
+<section id="main" class="honor-wrap">
+  <div class="container">
     <div class="honor-head">
-      <span class="eyebrow" style="color:var(--gold-light);background:rgba(226,183,75,.16)">لوحة الشرف</span>
+      <span class="eyebrow">لوحة الشرف</span>
       <h2>قائمة المتفوقين</h2>
-      <div class="medal-tabs" data-tabs="year">
-        <button class="chip is-active" data-panel="y1">الأول الثانوي</button>
-        <button class="chip" data-panel="y2">الثاني الثانوي</button>
-        <button class="chip" data-panel="y3">الثالث الثانوي</button>
-      </div>
+      <p>الأسماء تظهر بعد كل امتحان شهري، حسب الصف والمستوى.</p>
       <div class="medal-tabs" data-tabs="cat">
-        <button class="chip is-active" data-panel="diamond">الماسي</button>
+        <button class="chip is-active" data-panel="all">الكل</button>
+        <button class="chip" data-panel="diamond">الماسي</button>
         <button class="chip" data-panel="gold">الذهبي</button>
         <button class="chip" data-panel="silver">الفضي</button>
       </div>
-      <div class="field" style="max-width:420px;margin:0 auto 10px">
-        <div class="control">
-          <input id="search" data-filter-input=".medal-card" placeholder="بحث...">
-        </div>
+      <div class="field" style="max-width:420px;margin:0 auto">
+        <label class="sr-only" for="honor-search">بحث بالاسم</label>
+        <div class="control"><input id="honor-search" data-filter-input=".medal-card" placeholder="ابحث باسم الطالب…"></div>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="section section-tint">
-  <div class="container">
-    <div class="card empty" data-honor-container>
-      <div class="ph" data-label=""></div>
-      لا توجد بيانات لعرضها حالياً.
-    </div>
+    <div class="empty" data-live="honor" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.16);color:var(--on-night-muted)"></div>
   </div>
 </section>
 
 <footer class="site-footer">
   <div class="container">
-    <span class="logo-ph">د. محمود محمد ضيف</span>
-    <p class="small muted mt-8">منصة الدكتور محمود محمد ضيف — أستاذ العلوم المتكاملة والأحياء والجيولوجيا</p>
+    <span class="logo-ph"><span class="logo-word">د. محمود محمد ضيف</span></span>
+    <p class="mt-8">منصة د. محمود محمد ضيف — العلوم المتكاملة والأحياء والجيولوجيا للثانوية العامة</p>
+    <div class="footer-cols">
+      <div>
+        <h4>الصفوف</h4>
+        <ul>
+          <li><a href="year-1.html">الصف الأول الثانوي</a></li>
+          <li><a href="year-2.html">الصف الثاني الثانوي</a></li>
+          <li><a href="year-3.html">الصف الثالث الثانوي</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>الحساب</h4>
+        <ul>
+          <li><a href="login.html">تسجيل الدخول</a></li>
+          <li><a href="register.html">إنشاء حساب</a></li>
+          <li><a href="account.html">الحساب والمحفظة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>المنصة</h4>
+        <ul>
+          <li><a href="honor-board.html">لوحة الشرف</a></li>
+          <li><a href="store-locator.html">منافذ الشحن</a></li>
+          <li><a href="suggestions.html">المساعدة والمقترحات</a></li>
+        </ul>
+      </div>
+    </div>
     <div class="copyright">© 2026 منصة د. محمود محمد ضيف — جميع الحقوق محفوظة</div>
   </div>
 </footer>
+<script src="js/app.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
+

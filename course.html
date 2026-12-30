@@ -4,86 +4,81 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>تفاصيل الكورس | منصة د. محمود محمد ضيف</title>
+<meta name="description" content="تفاصيل كورس الدعامة والحركة في الكائنات الحية مع الدكتور محمود محمد ضيف.">
+<meta name="theme-color" content="#081C29">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Tajawal:wght@400;500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Tajawal:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
+<a class="skip-link" href="#main">تخطي إلى المحتوى</a>
 <header class="site-header">
   <div class="container">
-    <button class="icon-btn" data-drawer-open aria-label="القائمة">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-    </button>
-    <a class="brand" href="index.html"><span class="logo-ph">د. محمود محمد ضيف</span></a>
-    <nav class="nav-links">
-      <a href="index.html">الرئيسية</a>
-      <a href="year-3.html">الكورسات</a>
-      <a href="honor-board.html">لوحة الشرف</a>
-      <a href="store-locator.html">منافذ الشحن</a>
-    </nav>
+    <button class="icon-btn" data-drawer-open aria-label="القائمة" aria-controls="drawer" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <a class="brand" href="index.html"><span class="logo-ph"><span class="logo-word">د. محمود محمد ضيف</span></span></a>
+    <nav class="nav-links" aria-label="التنقل الرئيسي"><a href="index.html">الرئيسية</a><a href="year-3.html">الكورسات</a><a href="honor-board.html">لوحة الشرف</a><a href="store-locator.html">منافذ الشحن</a></nav>
     <div class="header-actions">
-      <a class="btn btn-outline btn-sm" href="login.html">تسجيل الدخول</a>
+      <a class="btn btn-outline btn-sm" href="login.html">دخول</a>
       <a class="btn btn-gold btn-sm" href="register.html">حساب جديد</a>
     </div>
   </div>
 </header>
-
-<div class="drawer" id="drawer">
-  <div class="drawer-panel">
-    <div class="drawer-head"><span class="logo-ph">د. محمود محمد ضيف</span><button class="icon-btn" data-drawer-close aria-label="إغلاق">✕</button></div>
-    <a href="index.html">الرئيسية <span>‹</span></a>
-    <a href="year-1.html">الصف الأول الثانوي <span>‹</span></a>
-    <a href="year-2.html">الصف الثاني الثانوي <span>‹</span></a>
-    <a href="year-3.html">الصف الثالث الثانوي <span>‹</span></a>
-    <a href="honor-board.html">لوحة الشرف <span>‹</span></a>
+<div class="drawer" id="drawer" inert>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="القائمة">
+    <div class="drawer-head"><span class="logo-ph"><span class="logo-word">د. محمود محمد ضيف</span></span><button class="icon-btn" data-drawer-close aria-label="إغلاق">✕</button></div>
+    <a href="index.html">الرئيسية <span aria-hidden="true">‹</span></a><a href="year-3.html">الكورسات <span aria-hidden="true">‹</span></a><a href="honor-board.html">لوحة الشرف <span aria-hidden="true">‹</span></a><a href="store-locator.html">منافذ الشحن <span aria-hidden="true">‹</span></a><a href="login.html">تسجيل الدخول <span aria-hidden="true">‹</span></a><a href="register.html">إنشاء حساب <span aria-hidden="true">‹</span></a>
   </div>
 </div>
 
-<section class="hero" style="border-radius:0 0 28px 28px">
-  <div class="container hero-inner" style="text-align:start;padding-bottom:84px">
-    <div class="small" style="color:rgba(255,255,255,.8);margin-bottom:12px">
-      <a href="year-3.html">الكورسات</a> ‹ <span>الأحياء — الصف الثالث الثانوي</span>
-    </div>
-    <h1>الدعامة والحركة في الكائنات الحية</h1>
-    <p class="lead" style="margin:8px 0 0">إعداد وتقديم: الدكتور محمود محمد ضيف — أستاذ العلوم المتكاملة والأحياء والجيولوجيا</p>
+<section id="main" class="hero-sub hero-course">
+  <div class="specimen" data-specimen aria-hidden="true">
+    <video class="specimen-fallback" muted loop playsinline data-ambient poster="assets/hero-biology.jpg" tabindex="-1">
+      <source src="assets/hero-cells.mp4" type="video/mp4">
+    </video>
+    <span class="specimen-label">نموذج تفاعلي — حرّك المؤشر</span>
+  </div>
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">الرئيسية</a> <span aria-hidden="true">‹</span> <a href="year-3.html">الكورسات</a></div>
+    <h1 id="course-title">الدعامة والحركة في الكائنات الحية</h1>
+    <p id="course-lead">إعداد وتقديم: الدكتور محمود محمد ضيف — أستاذ العلوم المتكاملة والأحياء والجيولوجيا</p>
   </div>
 </section>
 
-<main class="container" style="margin-top:-62px;padding-bottom:64px;position:relative;z-index:2">
-  <div class="grid-2" style="align-items:start">
-    <div class="card" style="padding:14px">
-      <div class="ph has-media" style="height:220px"><img src="assets/course-skeleton.jpg" alt="معاينة الكورس"></div>
-      <div class="center mt-16">
-        <div class="price" style="justify-content:center;border-top:0;padding-top:0">
-          <b style="font-size:28px">300 ج.م</b>
-          <span class="old">بدلاً من 450 ج.م</span>
-        </div>
-      </div>
-      <a class="btn btn-gold btn-block btn-lg mt-16" href="login.html">اشترك الآن</a>
-    </div>
-
-    <div>
+<main class="section">
+  <div class="container">
+    <div class="grid-2" style="align-items:start">
       <div class="card">
-        <h2 style="font-size:18px;color:var(--maroon);margin-bottom:8px">عن الكورس</h2>
-        <p class="small muted">شرح شامل ومبسط للفصل الأول (الدعامة والحركة في الكائنات الحية) يشمل الدعامة الفسيولوجية والتركيبية في النبات، والهيكل العظمي في الإنسان، وآلية انقباض العضلات مع حل تدريبات النظام الجديد وامتحانات تفاعلية بعد كل درس.</p>
+        <div class="ph has-media" style="height:220px"><img src="assets/course-skeleton.jpg" alt="معاينة الكورس" width="480" height="300" loading="lazy"></div>
+        <div class="price" style="justify-content:center;border-top:0;padding-top:16px">
+          <b id="course-price" style="font-size:1.75rem">300 ج.م</b>
+          <span class="old" id="course-old">بدلاً من 450 ج.م</span>
+        </div>
+        <div id="course-action" class="mt-16">
+          <a class="btn btn-gold btn-block btn-lg" href="login.html">سجّل الدخول للاشتراك</a>
+        </div>
+        <p class="small muted mt-16" id="course-note">الاشتراك بيتخصم من رصيد المحفظة. تقدر تشحن الرصيد من صفحة الشحن.</p>
       </div>
-
-      <h2 class="mt-24" style="font-size:18px;margin-bottom:12px">محتوى الكورس</h2>
-      <div class="card">
-        <div class="acc is-open">
-          <button class="acc-head" type="button"><span>المحاضرة الأولى: الدعامة في النبات</span><span>▾</span></button>
-          <div class="acc-body">فيديو الشرح + مذكرة PDF + اختبار تطبيقي على الدرس الأول.</div>
+      <div>
+        <div class="card">
+          <h2 style="font-size:var(--t-h3);margin-bottom:8px">عن الكورس</h2>
+          <p class="small muted" id="course-desc">شرح شامل ومبسط للفصل الأول (الدعامة والحركة في الكائنات الحية) يشمل الدعامة الفسيولوجية والتركيبية في النبات، والهيكل العظمي في الإنسان، وآلية انقباض العضلات مع حل تدريبات النظام الجديد وامتحانات تفاعلية بعد كل درس.</p>
         </div>
-        <div class="acc">
-          <button class="acc-head" type="button"><span>المحاضرة الثانية: الهيكل المحوري والطرفي في الإنسان</span><span>▾</span></button>
-          <div class="acc-body">شرح تفصيلي بالصور والرسومات التوضيحية مع بنك أسئلة.</div>
-        </div>
-        <div class="acc">
-          <button class="acc-head" type="button"><span>المحاضرة الثالثة: الحركة في النبات والإنسان</span><span>▾</span></button>
-          <div class="acc-body">آلية الحركة والانقباض العضلي + امتحان شامل على الفصل الأول.</div>
+        <h2 class="mt-24" style="font-size:var(--t-h3);margin-bottom:12px">محتوى الكورس</h2>
+        <div id="course-lessons">
+          <div class="acc is-open">
+            <button class="acc-head" type="button" aria-expanded="true"><span>المحاضرة الأولى: الدعامة في النبات</span><span aria-hidden="true">▾</span></button>
+            <div class="acc-body">فيديو الشرح + مذكرة PDF + اختبار تطبيقي على الدرس الأول.</div>
+          </div>
+          <div class="acc">
+            <button class="acc-head" type="button" aria-expanded="false"><span>المحاضرة الثانية: الهيكل المحوري والطرفي في الإنسان</span><span aria-hidden="true">▾</span></button>
+            <div class="acc-body">شرح تفصيلي بالصور والرسومات التوضيحية مع بنك أسئلة.</div>
+          </div>
+          <div class="acc">
+            <button class="acc-head" type="button" aria-expanded="false"><span>المحاضرة الثالثة: الحركة في النبات والإنسان</span><span aria-hidden="true">▾</span></button>
+            <div class="acc-body">آلية الحركة والانقباض العضلي + امتحان شامل على الفصل الأول.</div>
+          </div>
         </div>
       </div>
     </div>
@@ -92,11 +87,96 @@
 
 <footer class="site-footer">
   <div class="container">
-    <span class="logo-ph">د. محمود محمد ضيف</span>
-    <p class="small muted mt-8">منصة الدكتور محمود محمد ضيف — أستاذ العلوم المتكاملة والأحياء والجيولوجيا</p>
+    <span class="logo-ph"><span class="logo-word">د. محمود محمد ضيف</span></span>
+    <p class="mt-8">منصة د. محمود محمد ضيف — العلوم المتكاملة والأحياء والجيولوجيا للثانوية العامة</p>
+    <div class="footer-cols">
+      <div>
+        <h4>الصفوف</h4>
+        <ul>
+          <li><a href="year-1.html">الصف الأول الثانوي</a></li>
+          <li><a href="year-2.html">الصف الثاني الثانوي</a></li>
+          <li><a href="year-3.html">الصف الثالث الثانوي</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>الحساب</h4>
+        <ul>
+          <li><a href="login.html">تسجيل الدخول</a></li>
+          <li><a href="register.html">إنشاء حساب</a></li>
+          <li><a href="account.html">الحساب والمحفظة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>المنصة</h4>
+        <ul>
+          <li><a href="honor-board.html">لوحة الشرف</a></li>
+          <li><a href="store-locator.html">منافذ الشحن</a></li>
+          <li><a href="suggestions.html">المساعدة والمقترحات</a></li>
+        </ul>
+      </div>
+    </div>
     <div class="copyright">© 2026 منصة د. محمود محمد ضيف — جميع الحقوق محفوظة</div>
   </div>
 </footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var id = new URLSearchParams(location.search).get('id');
+  if (!id || !window.MPapi) return;
+  window.MPapi('/api/courses/' + encodeURIComponent(id)).then(function (d) {
+    var c = d.course, lessons = d.lessons || [];
+    document.getElementById('course-title').textContent = c.title;
+    document.getElementById('course-lead').textContent = 'إعداد وتقديم: الدكتور محمود محمد ضيف';
+    document.getElementById('course-desc').textContent = c.description || '';
+    document.getElementById('course-price').textContent = c.price + ' ج.م';
+    var old = document.getElementById('course-old');
+    if (c.old_price && Number(c.old_price) > Number(c.price)) { old.textContent = 'بدلاً من ' + c.old_price + ' ج.م'; } else { old.remove(); }
+    var box = document.getElementById('course-lessons');
+    box.innerHTML = '';
+    if (!lessons.length) {
+      var p = document.createElement('div'); p.className = 'empty'; p.textContent = 'المحاضرات تُضاف قريبًا.';
+      box.appendChild(p);
+    }
+    lessons.forEach(function (l, i) {
+      var acc = document.createElement('div'); acc.className = 'acc' + (i === 0 ? ' is-open' : '');
+      var head = document.createElement('button'); head.type = 'button'; head.className = 'acc-head';
+      head.setAttribute('aria-expanded', i === 0 ? 'true' : 'false');
+      var t = document.createElement('span'); t.textContent = (i + 1) + '. ' + l.title;
+      var caret = document.createElement('span'); caret.setAttribute('aria-hidden', 'true'); caret.textContent = '▾';
+      head.appendChild(t); head.appendChild(caret);
+      head.addEventListener('click', function () { var o = acc.classList.toggle('is-open'); head.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+      var b = document.createElement('div'); b.className = 'acc-body';
+      b.textContent = l.description || (l.duration_minutes ? l.duration_minutes + ' دقيقة' : '') + (l.is_locked ? ' — متاح بعد الاشتراك' : '');
+      acc.appendChild(head); acc.appendChild(b); box.appendChild(acc);
+    });
+    var action = document.getElementById('course-action');
+    action.innerHTML = '';
+    if (d.enrolled) {
+      var go = document.createElement('a'); go.className = 'btn btn-maroon btn-block btn-lg'; go.textContent = 'ادخل الكورس'; go.href = 'my-course.html?course=' + encodeURIComponent(c.slug || c.id);
+      action.appendChild(go);
+      document.getElementById('course-note').textContent = 'إنت مشترك في الكورس ده بالفعل.';
+    } else {
+      var buy = document.createElement('button'); buy.type = 'button'; buy.className = 'btn btn-gold btn-block btn-lg';
+      buy.textContent = 'اشترك الآن — ' + c.price + ' ج.م';
+      buy.addEventListener('click', function () {
+        if (!confirm('هيتم خصم ' + c.price + ' ج.م من رصيد محفظتك. تأكيد الاشتراك؟')) return;
+        buy.disabled = true; buy.textContent = 'لحظة…';
+        window.MPapi('/api/courses/' + c.id + '/enroll', { method: 'POST' }).then(function (r) {
+          if (window.showToast) window.showToast(r.message || 'تم الاشتراك');
+          location.href = 'my-course.html?course=' + encodeURIComponent(c.slug || c.id);
+        }).catch(function (err) {
+          buy.disabled = false; buy.textContent = 'اشترك الآن — ' + c.price + ' ج.م';
+          if (window.showToast) window.showToast(err.message, '!');
+        });
+      });
+      action.appendChild(buy);
+    }
+  }).catch(function () {});
+});
+</script>
+
+<script src="js/app.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
+

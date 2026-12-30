@@ -4,108 +4,125 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>إنشاء حساب | منصة د. محمود محمد ضيف</title>
+<meta name="description" content="إنشاء حساب جديد في منصة الدكتور محمود محمد ضيف.">
+<meta name="theme-color" content="#081C29">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Tajawal:wght@400;500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Tajawal:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
+<a class="skip-link" href="#main">تخطي إلى المحتوى</a>
 <header class="site-header">
   <div class="container">
-    <a class="icon-btn" href="login.html" aria-label="رجوع">›</a>
-    <a class="brand" href="index.html"><span class="logo-ph">د. محمود محمد ضيف</span></a>
-    <div class="header-actions"><a class="btn btn-outline btn-sm" href="login.html">تسجيل الدخول</a></div>
+    
+    <a class="brand" href="index.html"><span class="logo-ph"><span class="logo-word">د. محمود محمد ضيف</span></span></a>
+    <nav class="nav-links" aria-label="التنقل الرئيسي"><a href="index.html">الرئيسية</a><a href="year-3.html">الكورسات</a><a href="honor-board.html">لوحة الشرف</a><a href="store-locator.html">منافذ الشحن</a></nav>
+    <div class="header-actions">
+      <a class="btn btn-outline btn-sm" href="login.html">دخول</a>
+      <a class="btn btn-gold btn-sm" href="register.html">حساب جديد</a>
+    </div>
   </div>
 </header>
+<div class="drawer" id="drawer" inert>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="القائمة">
+    <div class="drawer-head"><span class="logo-ph"><span class="logo-word">د. محمود محمد ضيف</span></span><button class="icon-btn" data-drawer-close aria-label="إغلاق">✕</button></div>
+    <a href="index.html">الرئيسية <span aria-hidden="true">‹</span></a><a href="year-3.html">الكورسات <span aria-hidden="true">‹</span></a><a href="honor-board.html">لوحة الشرف <span aria-hidden="true">‹</span></a><a href="store-locator.html">منافذ الشحن <span aria-hidden="true">‹</span></a><a href="login.html">تسجيل الدخول <span aria-hidden="true">‹</span></a><a href="register.html">إنشاء حساب <span aria-hidden="true">‹</span></a>
+  </div>
+</div>
 
-<main class="auth-wrap">
+<main id="main" class="auth-wrap">
   <div class="container">
-    <form class="auth-card" data-multistep data-stub="dashboard.html">
-      <span class="logo-ph">د. محمود محمد ضيف</span>
+    <form class="auth-card" data-multistep data-stub="dashboard.html" novalidate>
+      <span class="logo-ph"><span class="logo-word">د. محمود محمد ضيف</span></span>
       <h1>انشئ حسابك الآن</h1>
       <p class="sub">ادخل بياناتك بشكل صحيح للحصول على أفضل تجربة داخل الموقع.</p>
+      <div class="steps" aria-hidden="true"><span class="s is-done"></span><span class="s"></span><span class="s"></span></div>
 
-      <div class="steps">
-        <span class="s is-done"></span><span class="s"></span><span class="s"></span>
-      </div>
-
-      <!-- step 1 -->
       <section data-step>
-        <div class="row" style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+        <div class="row" style="margin-bottom:16px">
           <span class="badge badge-gold">طالب يدرس في مصر</span>
           <span class="small muted">التصنيف بيتحدد حسب صفك الدراسي</span>
         </div>
-
-        <div class="field">
-          <label for="n1">الاسم الأول</label>
-          <div class="control"><input id="n1" name="first" required></div>
-        </div>
-        <div class="field">
-          <label for="n2">الاسم الثاني</label>
-          <div class="control"><input id="n2" name="second" required></div>
-        </div>
-        <div class="field">
-          <label for="n3">الاسم الثالث</label>
-          <div class="control"><input id="n3" name="third"></div>
-        </div>
-        <div class="field">
-          <label for="n4">الاسم الأخير</label>
-          <div class="control"><input id="n4" name="last" required></div>
-        </div>
+        <div class="field"><label for="n1">الاسم الأول</label><div class="control"><input id="n1" name="first" autocomplete="given-name" required></div></div>
+        <div class="field"><label for="n2">الاسم الثاني</label><div class="control"><input id="n2" name="second" autocomplete="additional-name" required></div></div>
+        <div class="field"><label for="n3">الاسم الثالث</label><div class="control"><input id="n3" name="third" autocomplete="additional-name"></div></div>
+        <div class="field"><label for="n4">الاسم الأخير</label><div class="control"><input id="n4" name="last" autocomplete="family-name" required></div></div>
         <div class="field">
           <label for="rphone">رقم الهاتف</label>
-          <div class="control"><input id="rphone" name="phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" required></div>
+          <div class="control"><input id="rphone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required></div>
           <div class="hint">هيتم إرسال كود تحقق على الرقم ده.</div>
         </div>
-
         <button class="btn btn-gold btn-block btn-lg" type="button" data-next>التالي</button>
       </section>
 
-      <!-- step 2 -->
       <section data-step class="hidden">
         <div class="field">
           <label for="year">الصف الدراسي</label>
           <div class="control">
             <select id="year" name="year">
-              <option>الصف الأول الثانوي</option>
-              <option>الصف الثاني الثانوي</option>
-              <option selected>الصف الثالث الثانوي</option>
+              <option value="1">الصف الأول الثانوي</option>
+              <option value="2">الصف الثاني الثانوي</option>
+              <option value="3" selected>الصف الثالث الثانوي</option>
             </select>
           </div>
         </div>
-        <div class="field">
-          <label for="pw1">كلمة السر</label>
-          <div class="control"><input id="pw1" name="password" type="password" required></div>
-        </div>
-        <div class="field">
-          <label for="pw2">تأكيد كلمة السر</label>
-          <div class="control"><input id="pw2" name="password2" type="password" required></div>
-        </div>
-        <div class="field">
-          <label for="otp">كود التحقق</label>
-          <div class="control"><input id="otp" name="otp" inputmode="numeric" placeholder="6 أرقام"></div>
-        </div>
-        <div style="display:flex;gap:8px">
+        <div class="field"><label for="pw1">كلمة السر</label><div class="control"><input id="pw1" name="password" type="password" autocomplete="new-password" required></div></div>
+        <div class="field"><label for="pw2">تأكيد كلمة السر</label><div class="control"><input id="pw2" name="password2" type="password" autocomplete="new-password" required></div></div>
+        <div class="field"><label for="otp">كود التحقق</label><div class="control"><input id="otp" name="otp" inputmode="numeric" placeholder="6 أرقام"></div></div>
+        <div class="row" style="gap:8px">
           <button class="btn btn-ghost" type="button" data-prev>السابق</button>
-          <button class="btn btn-maroon btn-block" type="button" data-next>إنشاء الحساب</button>
+          <button class="btn btn-maroon btn-block" type="submit">إنشاء الحساب</button>
         </div>
       </section>
 
-      <!-- step 3 -->
       <section data-step class="hidden center">
-        <div class="ph" style="width:78px;height:78px;margin:0 auto 14px;border-radius:22px" data-label="✓"></div>
-        <h2 style="font-size:18px;margin-bottom:6px">تم إنشاء حسابك</h2>
+        <h2 style="font-size:var(--t-h3);margin-bottom:6px">تم إنشاء حسابك</h2>
         <p class="small muted" style="margin-bottom:16px">تقدر دلوقتي تدخل على حسابك وتبدأ أول كورس.</p>
         <a class="btn btn-maroon btn-block" href="dashboard.html">الدخول للمنصة</a>
       </section>
 
-      <p class="auth-alt">يوجد لديك حساب بالفعل؟ <a href="login.html">ادخل إلى حسابك الآن</a></p>
+      <p class="auth-alt">يوجد لديك حساب بالفعل؟ <a href="login.html">ادخل إلى حسابك</a></p>
     </form>
   </div>
 </main>
 
+<footer class="site-footer">
+  <div class="container">
+    <span class="logo-ph"><span class="logo-word">د. محمود محمد ضيف</span></span>
+    <p class="mt-8">منصة د. محمود محمد ضيف — العلوم المتكاملة والأحياء والجيولوجيا للثانوية العامة</p>
+    <div class="footer-cols">
+      <div>
+        <h4>الصفوف</h4>
+        <ul>
+          <li><a href="year-1.html">الصف الأول الثانوي</a></li>
+          <li><a href="year-2.html">الصف الثاني الثانوي</a></li>
+          <li><a href="year-3.html">الصف الثالث الثانوي</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>الحساب</h4>
+        <ul>
+          <li><a href="login.html">تسجيل الدخول</a></li>
+          <li><a href="register.html">إنشاء حساب</a></li>
+          <li><a href="account.html">الحساب والمحفظة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>المنصة</h4>
+        <ul>
+          <li><a href="honor-board.html">لوحة الشرف</a></li>
+          <li><a href="store-locator.html">منافذ الشحن</a></li>
+          <li><a href="suggestions.html">المساعدة والمقترحات</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">© 2026 منصة د. محمود محمد ضيف — جميع الحقوق محفوظة</div>
+  </div>
+</footer>
+<script src="js/app.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
+
